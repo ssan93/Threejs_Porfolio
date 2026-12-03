@@ -1,12 +1,10 @@
-import React from "react";
-import { Tilt } from "react-tilt";
 import { motion } from "framer-motion";
 
 import { styles } from "../styles";
-import { github } from "../assets";
 import { SectionWrapper } from "../hoc";
 import { projects } from "../constants";
 import { fadeIn, textVariant } from "../utils/motion";
+import { ArrowUpRight, Chip } from "./ui";
 
 const ProjectCard = ({
   index,
@@ -15,100 +13,91 @@ const ProjectCard = ({
   tags,
   image,
   project_link,
-  source_code_link,
+  status,
 }) => {
+  const Root = project_link ? "a" : "div";
+  const linkProps = project_link
+    ? { href: project_link, target: "_blank", rel: "noreferrer" }
+    : {};
+
   return (
-    <motion.div variants={fadeIn("up", "spring", index * 0.2, 0.5)}>
-      <Tilt
-        options={{
-          max: 45,
-          scale: 1,
-          speed: 450,
-        }}
-        className="bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full"
+    <motion.li
+      variants={fadeIn("up", "spring", index * 0.1, 0.5)}
+      className="list-none"
+    >
+      <Root
+        {...linkProps}
+        className={`group h-full flex flex-col bg-tertiary rounded-2xl p-4 border border-white/5
+          transition-[border-color,transform] duration-300 ease-out
+          ${project_link ? "hover:border-[#915EFF]/50 hover:-translate-y-1" : ""}`}
       >
-        <div
-          className={`relative w-full h-[230px] ${
-            project_link && "cursor-pointer"
-          }`}
-          onClick={() => project_link && window.open(project_link, "_blank")}
-        >
+        <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-black-200">
           <img
             src={image}
-            alt="project_image"
-            className="w-full h-full object-cover rounded-2xl"
+            alt={`${name} screenshot`}
+            loading="lazy"
+            className={`w-full h-full object-cover transition-transform duration-500 ease-out
+              ${project_link ? "group-hover:scale-[1.03]" : ""}`}
           />
-          {source_code_link && (
-            <div className="absolute inset-0 flex justify-end m-3 card-img_hover">
-              <div
-                onClick={() => window.open(source_code_link, "_blank")}
-                className="black-gradient w-10 h-10 rounded-full flex justify-center items-center cursor-pointer"
-              >
-                <img
-                  src={github}
-                  alt="source code"
-                  className="w-1/2 h-1/2 object-contain"
-                />
-              </div>
-            </div>
-          )}
         </div>
 
-        <div className="mt-5">
-          <h3 className="text-white font-bold text-[24px]">{name}</h3>
-          <p className="mt-2 text-secondary text-[14px]">{description}</p>
+        <div className="mt-5 px-1 flex-1 flex flex-col">
+          <div className="flex items-start justify-between gap-3">
+            <h3 className="text-white font-bold text-[22px] leading-tight">
+              {name}
+            </h3>
+            {project_link ? (
+              <span className="mt-1 shrink-0 inline-flex items-center gap-1 text-[13px] font-medium text-[#b79bff] group-hover:text-white transition-colors">
+                Live
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </span>
+            ) : (
+              status && (
+                <span className="mt-1 shrink-0 text-[13px] text-secondary">
+                  {status}
+                </span>
+              )
+            )}
+          </div>
+          <p className="mt-2 text-secondary text-[15px] leading-[23px] flex-1">
+            {description}
+          </p>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <Chip key={tag}>{tag}</Chip>
+            ))}
+          </ul>
         </div>
+      </Root>
+    </motion.li>
+  );
+};
 
-        <div className="mt-4 flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <p
-              key={`${name}-${tag.name}`}
-              className={`text-[14px] ${tag.color}`}
-            >
-              #{tag.name}
-            </p>
-          ))}
-        </div>
-      </Tilt>
+const Works = () => (
+  <>
+    <motion.div variants={textVariant()}>
+      <h2 className={styles.sectionHeadText}>Projects.</h2>
+      <p className={styles.sectionIntro}>
+        Products I designed, built and shipped, end to end.
+      </p>
     </motion.div>
-  );
-};
 
-const Works = () => {
-  return (
-    <>
-      <motion.div variants={textVariant()}>
-        <p className={`${styles.sectionSubText} `}>My work</p>
-        <h2 className={`${styles.sectionHeadText}`}>Projects.</h2>
-      </motion.div>
+    <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project, index) => (
+        <ProjectCard key={project.name} index={index} {...project} />
+      ))}
+    </ul>
 
-      <div className="w-full flex">
-        <motion.p
-          variants={fadeIn("", "", 0.1, 1)}
-          className="mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]"
-        >
-          Products I designed, built and shipped, end to end.
-        </motion.p>
-      </div>
-
-      <div className="mt-20 flex flex-wrap gap-7 justify-center lg:justify-start">
-        {projects.map((project, index) => (
-          <ProjectCard key={`project-${index}`} index={index} {...project} />
-        ))}
-      </div>
-      <div className="mt-10 flex lg:block items-center justify-center">
-        <button
-          onClick={() =>
-            window.open("https://www.github.steven-san.com#projects", "_blank")
-          }
-          className="bg-tertiary py-3 px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary mx-auto
-           sm:align-self-center"
-        >
-          {"View More Projects"}
-        </button>
-      </div>
-    </>
-  );
-};
+    <a
+      href="https://www.github.steven-san.com#projects"
+      target="_blank"
+      rel="noreferrer"
+      className="mt-8 inline-flex items-center gap-1.5 text-[15px] font-medium text-[#b79bff] hover:text-white transition-colors underline-offset-4 hover:underline"
+    >
+      More projects on GitHub
+      <ArrowUpRight />
+    </a>
+  </>
+);
 
 export default SectionWrapper(Works, "projects");

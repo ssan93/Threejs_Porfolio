@@ -9,6 +9,7 @@ import Navbar from "./Navbar";
 import About from "./About";
 import WhatIDo from "./WhatIDo";
 import Marquee from "./Marquee";
+import Footer from "./Footer";
 import Experience from "./Experience";
 import Works from "./Works";
 import Feedbacks from "./Feedbacks";
@@ -22,6 +23,7 @@ export {
   About,
   WhatIDo,
   Marquee,
+  Footer,
   Experience,
   Works,
   Feedbacks,

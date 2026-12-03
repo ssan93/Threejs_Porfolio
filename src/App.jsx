@@ -7,6 +7,7 @@ import {
   Navbar,
   WhatIDo,
   Marquee,
+  Footer,
   Works,
   // StarsCanvas,
 } from "./components";
@@ -31,6 +32,7 @@ const App = () => {
           <Contact />
           {/* <StarsCanvas /> */}
         </div>
+        <Footer />
       </div>
     </BrowserRouter>
   );

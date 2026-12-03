@@ -73,7 +73,7 @@ const experiences = [
     company_name: "The Spider · consulting for Golfn",
     icon: golfn,
     iconBg: "#000000",
-    date: "February 2025 - Present",
+    date: "Feb 2025 – Present",
     points: [
       "Building Golfn, a golf gaming app, across the stack: React Native and Expo mobile app, Node.js and PostgreSQL API",
       "Background workers on RabbitMQ, Stripe payments and the GHIN golf handicap integration",
@@ -85,7 +85,7 @@ const experiences = [
     company_website: "https://www.7webconsulting.com",
     icon: sevenweb,
     iconBg: "#000000",
-    date: "July 2023 - Present",
+    date: "Jul 2023 – Present",
     points: [
       "WedLive: a live photo slideshow for weddings, sold to couples",
       "Lacet and the HEC MBA Tournament map: products built end to end, from design to deploy",
@@ -98,7 +98,7 @@ const experiences = [
     icon: luxolis,
     company_website: "https://luxolis.ai/",
     iconBg: "#000000",
-    date: "April 2024 - May 2024",
+    date: "Apr – May 2024",
     points: [
       "Integrated video capture and scene scan functionalities into the 3D Scan App",
       "Optimized web and mobile apps, improving scan quality by 25%",
@@ -111,7 +111,7 @@ const experiences = [
     icon: sfeir,
     company_website: "https://www.sfeir.com",
     iconBg: "#000000",
-    date: "September 2020 - August 2023",
+    date: "Sep 2020 – Aug 2023",
     points: [
       "Developing and maintaining web applications using React.js and other related technologies.",
       "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
@@ -125,7 +125,7 @@ const experiences = [
     company_website: "https://www.selligent.com",
     icon: selligent,
     iconBg: "#000000",
-    date: "September 2019 - August 2020",
+    date: "Sep 2019 – Aug 2020",
     points: [
       "Conception and optimization of databases for clients",
       "Technical realization of automated marketing campaign scenarios",
@@ -141,11 +141,7 @@ const projects = [
     name: "HEC MBA Tournament map",
     description:
       "Interactive 3D map of the HEC Paris campus for the MBA Tournament. Tap a venue to see its match schedule, then follow walking directions. Installs as an app.",
-    tags: [
-      { name: "threejs", color: "blue-text-gradient" },
-      { name: "openstreetmap", color: "green-text-gradient" },
-      { name: "pwa", color: "pink-text-gradient" },
-    ],
+    tags: ["threejs", "openstreetmap", "pwa"],
     image: hecmap,
     project_link: "https://hec-mbat-map.vercel.app",
   },
@@ -153,22 +149,15 @@ const projects = [
     name: "Lacet",
     description:
       "Concept brand for a road bike, told as one scroll-driven film: studio, mountain pass, exploded view. In English and French.",
-    tags: [
-      { name: "nextjs", color: "blue-text-gradient" },
-      { name: "typescript", color: "green-text-gradient" },
-      { name: "scroll-film", color: "pink-text-gradient" },
-    ],
+    tags: ["nextjs", "typescript", "scroll-film"],
     image: lacet,
+    status: "Not live yet",
   },
   {
     name: "WedLive",
     description:
       "Web application to provide images for a live slideshow during weddings and other events",
-    tags: [
-      { name: "react", color: "blue-text-gradient" },
-      { name: "firebase", color: "green-text-gradient" },
-      { name: "mui", color: "pink-text-gradient" },
-    ],
+    tags: ["react", "firebase", "mui"],
     image: wedlivefront,
     project_link: "https://wedlive.steven-san.com",
   },
@@ -176,21 +165,14 @@ const projects = [
     name: "Business Cases",
     description:
       "Tool to centralize business cases and be able to share them easily with clients",
-    tags: [
-      { name: "nextjs", color: "blue-text-gradient" },
-      { name: "strapi", color: "green-text-gradient" },
-      { name: "mui", color: "pink-text-gradient" },
-    ],
+    tags: ["nextjs", "strapi", "mui"],
     image: bizkiz,
+    status: "Internal tool",
   },
   {
     name: "Tambour Horizon Light Up",
     description: "Developed Backend services for the LV Smartwatch",
-    tags: [
-      { name: "nodejs", color: "blue-text-gradient" },
-      { name: "express", color: "green-text-gradient" },
-      { name: "googlecloud", color: "pink-text-gradient" },
-    ],
+    tags: ["nodejs", "express", "googlecloud"],
     image: lv,
     project_link:
       "https://eu.louisvuitton.com/eng-e1/products/tambour-horizon-light-up-connected-watch-nvprod3420006v/QBB187",

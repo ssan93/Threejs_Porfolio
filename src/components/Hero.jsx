@@ -8,30 +8,30 @@ const Hero = () => {
       <div
         className={`absolute inset-0 bottom-[50px] items-center max-w-7xl mx-auto ${styles.paddingX} flex flex-row justify-between`}
       >
-        <div className="flex gap-5 ">
+        <div className="flex gap-5 min-w-0">
           <div className="flex flex-col items-center mt-5">
             <div className="w-5 h-5 rounded-full bg-[#915EFF]" />
             <div className="w-1 sm:h-80 h-40 violet-gradient" />
           </div>
 
-          <div>
+          <div className="min-w-0">
             <div className="pb-6">
+              <p className="font-mono text-[13px] sm:text-[14px] text-[#915EFF] tracking-wide">
+                Steven San · Full-stack engineer · Paris
+              </p>
               <h1 className={`${styles.heroHeadText} text-white`}>
-                Hi, I'm <span className="text-[#915EFF]">Steven</span>
+                I ship <span className="text-[#915EFF]">whole products.</span>
               </h1>
               <div
-                className={`${styles.heroSubText} flex flex-col gap-1 mt-2 mb-3 text-white-100`}
+                className={`${styles.heroSubText} mt-2 mb-4 text-white-100`}
               >
-                Full Stack Software Engineer
-                <span className={`${styles.heroSubSubText}`}>
-                  📍 Paris, France
-                </span>
+                Web, mobile, and the AI inside.
               </div>
-              <div className={`${styles.heroDescription} max-w-[650px]`}>
+              <div className={`${styles.heroDescription} max-w-[560px]`}>
                 <p>
-                  I'm a French software engineer with 4 years of experience in
-                  web development, and expertise in frameworks like React,
-                  Next.js and Node.js.
+                  Six years building web and mobile apps. Now at The Spider on
+                  Golfn, a golf app built with React Native, Node and
+                  PostgreSQL, plus my own products on the side.
                 </p>
               </div>
             </div>

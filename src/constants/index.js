@@ -1,42 +1,21 @@
 import {
-  mobile,
-  backend,
-  creator,
-  web,
-  javascript,
-  typescript,
-  html,
-  css,
-  reactjs,
-  redux,
-  tailwind,
-  nodejs,
-  mongodb,
-  git,
-  figma,
-  docker,
-  meta,
-  starbucks,
-  tesla,
-  shopify,
-  carrent,
-  jobit,
-  tripguide,
-  threejs,
   sevenweb,
   sfeir,
   selligent,
-  nextjs,
-  mui,
-  postgresql,
-  wedlive,
+  luxolis,
+  golfn,
+  wedlivefront,
   bizkiz,
   lv,
-  wedlivefront,
-  luxolis,
+  hecmap,
+  lacet,
 } from "../assets";
 
 export const navLinks = [
+  {
+    id: "do",
+    title: "What I do",
+  },
   {
     id: "projects",
     title: "Projects",
@@ -51,100 +30,55 @@ export const navLinks = [
   },
 ];
 
+// "What I do": three numbered cards, each tied to the tools used for real.
 const services = [
   {
-    title: "Frontend",
-    icon: web,
+    title: "Web",
+    text: "Next.js and React front ends with Node.js APIs and PostgreSQL behind them, deployed on Vercel or AWS.",
+    chips: ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL"],
   },
   {
-    title: "Backend",
-    icon: backend,
+    title: "Mobile",
+    text: "React Native and Expo apps for iOS and Android, from the first screen to the stores. Golfn ships this way.",
+    chips: ["React Native", "Expo", "Redis", "RabbitMQ"],
   },
   {
-    title: "Devops",
-    icon: mobile,
+    title: "AI",
+    text: "Claude wired into real apps over MCP. It proposes, a person approves.",
+    chips: ["Claude", "MCP"],
   },
 ];
 
-const technologies = [
-  // {
-  //   name: "HTML 5",
-  //   icon: html,
-  // },
-  // {
-  //   name: "CSS 3",
-  //   icon: css,
-  // },
-  // {
-  //   name: "JavaScript",
-  //   icon: javascript,
-  // },
-  {
-    name: "Next JS",
-    icon: nextjs,
-    link: "https://nextjs.org/",
-  },
-  {
-    name: "React JS",
-    icon: reactjs,
-    link: "https://react.dev/",
-  },
-  {
-    name: "TypeScript",
-    icon: typescript,
-    link: "https://www.typescriptlang.org/",
-  },
-  {
-    name: "Tailwind CSS",
-    icon: tailwind,
-    link: "https://tailwindcss.com/",
-  },
-  // {
-  //   name: "Material UI",
-  //   icon: mui,
-  // },
-  {
-    name: "Node JS",
-    icon: nodejs,
-    link: "https://nodejs.org/",
-  },
-  {
-    name: "PostgreSQL",
-    icon: postgresql,
-    link: "https://www.postgresql.org/",
-  },
-  // {
-  //   name: "git",
-  //   icon: git,
-  // },
-  // {
-  //   name: "figma",
-  //   icon: figma,
-  // },
-  // {
-  //   name: "docker",
-  //   icon: docker,
-  // },
+// Scrolling banner between Work and Contact.
+const marquee = [
+  "React",
+  "React Native",
+  "Expo",
+  "Next.js",
+  "TypeScript",
+  "Node.js",
+  "PostgreSQL",
+  "Redis",
+  "RabbitMQ",
+  "AWS",
+  "Docker",
+  "Vercel",
+  "Claude",
+  "MCP",
 ];
-const technologiesMobile = [
-  {
-    name: "React JS",
-    icon: reactjs,
-  },
-  {
-    name: "Next JS",
-    icon: nextjs,
-  },
-  {
-    name: "TypeScript",
-    icon: typescript,
-  },
-  {
-    name: "Material UI",
-    icon: mui,
-  },
-];
+
 const experiences = [
+  {
+    title: "Full Stack Engineer",
+    company_name: "The Spider · consulting for Golfn",
+    icon: golfn,
+    iconBg: "#000000",
+    date: "February 2025 - Present",
+    points: [
+      "Building Golfn, a golf gaming app, across the stack: React Native and Expo mobile app, Node.js and PostgreSQL API",
+      "Background workers on RabbitMQ, Stripe payments and the GHIN golf handicap integration",
+    ],
+  },
   {
     title: "Freelance Software Engineer",
     company_name: "7web Consulting",
@@ -153,9 +87,9 @@ const experiences = [
     iconBg: "#000000",
     date: "July 2023 - Present",
     points: [
-      "Building and maintaining websites for small businesses and startups",
-      "Optimizing websites for speed and search engine optimization",
-      "Commercialization of a web application for live usage in weddings",
+      "WedLive: a live photo slideshow for weddings, sold to couples",
+      "Lacet and the HEC MBA Tournament map: products built end to end, from design to deploy",
+      "Websites for small businesses and startups, tuned for speed and search",
     ],
   },
   {
@@ -200,51 +134,40 @@ const experiences = [
   },
 ];
 
-const testimonials = [
-  // {
-  //   testimonial:
-  //     "I thought it was impossible to make a website as beautiful as our product, but Rick proved me wrong.",
-  //   name: "Sara Lee",
-  //   designation: "CFO",
-  //   company: "Acme Co",
-  //   image: "https://randomuser.me/api/portraits/women/4.jpg",
-  // },
-  // {
-  //   testimonial:
-  //     "I've never met a web developer who truly cares about their clients' success like Rick does.",
-  //   name: "Chris Brown",
-  //   designation: "COO",
-  //   company: "DEF Corp",
-  //   image: "https://randomuser.me/api/portraits/men/5.jpg",
-  // },
-  // {
-  //   testimonial:
-  //     "After Rick optimized our website, our traffic increased by 50%. We can't thank them enough!",
-  //   name: "Lisa Wang",
-  //   designation: "CTO",
-  //   company: "456 Enterprises",
-  //   image: "https://randomuser.me/api/portraits/women/6.jpg",
-  // },
-];
+const testimonials = [];
 
 const projects = [
+  {
+    name: "HEC MBA Tournament map",
+    description:
+      "Interactive 3D map of the HEC Paris campus for the MBA Tournament. Tap a venue to see its match schedule, then follow walking directions. Installs as an app.",
+    tags: [
+      { name: "threejs", color: "blue-text-gradient" },
+      { name: "openstreetmap", color: "green-text-gradient" },
+      { name: "pwa", color: "pink-text-gradient" },
+    ],
+    image: hecmap,
+    project_link: "https://hec-mbat-map.vercel.app",
+  },
+  {
+    name: "Lacet",
+    description:
+      "Concept brand for a road bike, told as one scroll-driven film: studio, mountain pass, exploded view. In English and French.",
+    tags: [
+      { name: "nextjs", color: "blue-text-gradient" },
+      { name: "typescript", color: "green-text-gradient" },
+      { name: "scroll-film", color: "pink-text-gradient" },
+    ],
+    image: lacet,
+  },
   {
     name: "WedLive",
     description:
       "Web application to provide images for a live slideshow during weddings and other events",
     tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "firebase",
-        color: "green-text-gradient",
-      },
-      {
-        name: "mui",
-        color: "pink-text-gradient",
-      },
+      { name: "react", color: "blue-text-gradient" },
+      { name: "firebase", color: "green-text-gradient" },
+      { name: "mui", color: "pink-text-gradient" },
     ],
     image: wedlivefront,
     project_link: "https://wedlive.steven-san.com",
@@ -254,51 +177,24 @@ const projects = [
     description:
       "Tool to centralize business cases and be able to share them easily with clients",
     tags: [
-      {
-        name: "nextjs",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "strapi",
-        color: "green-text-gradient",
-      },
-      {
-        name: "mui",
-        color: "pink-text-gradient",
-      },
+      { name: "nextjs", color: "blue-text-gradient" },
+      { name: "strapi", color: "green-text-gradient" },
+      { name: "mui", color: "pink-text-gradient" },
     ],
     image: bizkiz,
-    // source_code_link: "https://github.com/",
   },
   {
     name: "Tambour Horizon Light Up",
     description: "Developed Backend services for the LV Smartwatch",
     tags: [
-      {
-        name: "nodejs",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "express",
-        color: "green-text-gradient",
-      },
-      {
-        name: "googlecloud",
-        color: "pink-text-gradient",
-      },
+      { name: "nodejs", color: "blue-text-gradient" },
+      { name: "express", color: "green-text-gradient" },
+      { name: "googlecloud", color: "pink-text-gradient" },
     ],
     image: lv,
     project_link:
       "https://eu.louisvuitton.com/eng-e1/products/tambour-horizon-light-up-connected-watch-nvprod3420006v/QBB187",
-    // source_code_link: "https://github.com/",
   },
 ];
 
-export {
-  services,
-  technologies,
-  technologiesMobile,
-  experiences,
-  testimonials,
-  projects,
-};
+export { services, marquee, experiences, testimonials, projects };

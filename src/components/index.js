@@ -7,7 +7,8 @@ import {
 import Hero from "./Hero";
 import Navbar from "./Navbar";
 import About from "./About";
-import Tech from "./Tech";
+import WhatIDo from "./WhatIDo";
+import Marquee from "./Marquee";
 import Experience from "./Experience";
 import Works from "./Works";
 import Feedbacks from "./Feedbacks";
@@ -19,7 +20,8 @@ export {
   Hero,
   Navbar,
   About,
-  Tech,
+  WhatIDo,
+  Marquee,
   Experience,
   Works,
   Feedbacks,

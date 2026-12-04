@@ -6,8 +6,8 @@ import {
   Hero,
   Navbar,
   WhatIDo,
-  Marquee,
   Footer,
+  Stack,
   Works,
   // StarsCanvas,
 } from "./components";
@@ -27,7 +27,7 @@ const App = () => {
         <Works />
         <Experience />
         {/* <Feedbacks /> */}
-        <Marquee />
+        <Stack />
         <div className="relative z-0">
           <Contact />
           {/* <StarsCanvas /> */}

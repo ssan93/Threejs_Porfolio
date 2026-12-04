@@ -8,8 +8,8 @@ import Hero from "./Hero";
 import Navbar from "./Navbar";
 import About from "./About";
 import WhatIDo from "./WhatIDo";
-import Marquee from "./Marquee";
 import Footer from "./Footer";
+import Stack from "./Stack";
 import Experience from "./Experience";
 import Works from "./Works";
 import Feedbacks from "./Feedbacks";
@@ -22,8 +22,8 @@ export {
   Navbar,
   About,
   WhatIDo,
-  Marquee,
   Footer,
+  Stack,
   Experience,
   Works,
   Feedbacks,

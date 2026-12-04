@@ -230,39 +230,149 @@ html {
   }
 }
 
-/* Tech marquee between Work and Contact */
-.marquee {
+/* ── The stack: page-turn book ─────────────────────────────── */
+.book-stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+/* Perspective lives on the book, which stays flat, so each leaf turns in
+   3D while z-index decides which flat page is on top (no z-fighting). */
+.book {
+  position: relative;
+  perspective: 2200px;
+  transition: transform 850ms cubic-bezier(0.65, 0, 0.35, 1);
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.is-spread .book {
+  width: min(880px, 100%);
+  aspect-ratio: 1.5;
+}
+.is-single .book {
+  width: min(360px, 100%);
+  aspect-ratio: 0.72;
+}
+.leaf {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 850ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+.is-spread .leaf {
+  left: 50%;
+  width: 50%;
+}
+.is-single .leaf {
+  left: 0;
+  width: 100%;
+}
+.leaf.is-turned {
+  transform: rotateY(-180deg);
+}
+/* On phones a turned page leaves the stage. */
+.is-single .leaf.is-turned:not(.is-turning) {
+  visibility: hidden;
+}
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   overflow: hidden;
-  border-top: 1px solid #1f1c3b;
-  border-bottom: 1px solid #1f1c3b;
-  padding: 26px 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  /* Resting pages cast straight down only, so stacked pages don't
+     darken the facing page. */
+  box-shadow: 0 30px 26px -24px rgba(0, 0, 0, 0.75);
 }
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 40s linear infinite;
+.face-front {
+  border-radius: 2px 8px 8px 2px;
 }
-.marquee-row {
-  display: flex;
-  gap: 50px;
-  padding-right: 50px;
-  list-style: none;
-  font-weight: 900;
-  font-size: clamp(32px, 4vw, 52px);
-  line-height: 1;
-  text-transform: uppercase;
-  color: #2c294c;
-  white-space: nowrap;
+.face-back {
+  transform: rotateY(180deg);
+  border-radius: 8px 2px 2px 8px;
 }
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
+/* Spine shading on the inner edge of every page, painted into the page
+   background so it stays smooth on any renderer. */
+.is-spread .face-front .book-paper {
+  background: linear-gradient(90deg, #ddd6c8, #f4f0e8 9%);
+}
+.is-spread .face-back .book-paper {
+  background: linear-gradient(270deg, #ddd6c8, #f4f0e8 9%);
+}
+/* A shadow that sweeps across the page while it turns. */
+.face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, rgba(20, 16, 42, 0.35), rgba(20, 16, 42, 0.05));
+}
+.leaf.is-turning .face::before {
+  animation: page-shade 850ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+@keyframes page-shade {
+  50% {
+    opacity: 1;
   }
 }
+.leaf.is-turning .face {
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8);
+}
+.book-paper {
+  height: 100%;
+  background: #f4f0e8;
+  padding: clamp(20px, 3.2vw, 36px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+.book-blank {
+  background: #ebe6db;
+}
+.book-cover {
+  height: 100%;
+  padding: clamp(22px, 3.4vw, 40px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(145, 94, 255, 0.35), transparent 60%),
+    #1a1438;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.book-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  transition: border-color 200ms ease-out, background-color 200ms ease-out,
+    opacity 200ms ease-out;
+}
+.book-btn:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.05);
+}
+.book-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
+  .book,
+  .leaf {
+    transition-duration: 1ms;
+  }
+  .leaf.is-turning .face::before {
     animation: none;
   }
 }

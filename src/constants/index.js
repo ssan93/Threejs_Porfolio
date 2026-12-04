@@ -25,6 +25,10 @@ export const navLinks = [
     title: "Work",
   },
   {
+    id: "stack",
+    title: "Stack",
+  },
+  {
     id: "contact",
     title: "Contact",
   },
@@ -49,22 +53,22 @@ const services = [
   },
 ];
 
-// Scrolling banner between Work and Contact.
-const marquee = [
-  "React",
-  "React Native",
-  "Expo",
-  "Next.js",
-  "TypeScript",
-  "Node.js",
-  "PostgreSQL",
-  "Redis",
-  "RabbitMQ",
-  "AWS",
-  "Docker",
-  "Vercel",
-  "Claude",
-  "MCP",
+// "The stack" book: one page per technology, each tied to where it was used.
+const stack = [
+  { name: "React", area: "Web", text: "Interfaces built from components.", usedIn: ["WedLive", "Lacet", "Business Cases"] },
+  { name: "Next.js", area: "Web", text: "React sites that load fast and rank.", usedIn: ["WedLive", "Lacet", "Business Cases"] },
+  { name: "TypeScript", area: "Web and mobile", text: "Types across the app, the API and the workers.", usedIn: ["Golfn", "Lacet", "WedLive"] },
+  { name: "React Native", area: "Mobile", text: "One codebase for iOS and Android.", usedIn: ["Golfn", "Pepper Drills"] },
+  { name: "Expo", area: "Mobile", text: "Builds, updates and native modules.", usedIn: ["Golfn", "Pepper Drills"] },
+  { name: "Node.js", area: "Backend", text: "APIs and the background workers behind them.", usedIn: ["Golfn", "LV smartwatch"] },
+  { name: "PostgreSQL", area: "Data", text: "The main database behind the apps.", usedIn: ["Golfn", "WedLive"] },
+  { name: "Redis", area: "Data", text: "Caching and fast shared state.", usedIn: ["Golfn", "Pepper Drills"] },
+  { name: "RabbitMQ", area: "Infra", text: "Messages between the API and the workers.", usedIn: ["Golfn"] },
+  { name: "AWS", area: "Infra", text: "Hosting, storage and access roles.", usedIn: ["Golfn", "Luxolis"] },
+  { name: "Docker", area: "Infra", text: "Every Golfn service ships as a container.", usedIn: ["Golfn"] },
+  { name: "Vercel", area: "Infra", text: "Deploys for the web projects.", usedIn: ["HEC MBA map", "7web Consulting"] },
+  { name: "Claude", area: "AI", text: "Proposes training sessions; the player accepts or refuses.", usedIn: ["Pepper Drills"] },
+  { name: "MCP", area: "AI", text: "A server behind OAuth that Claude connects to.", usedIn: ["Pepper Drills"] },
 ];
 
 const experiences = [
@@ -179,4 +183,4 @@ const projects = [
   },
 ];
 
-export { services, marquee, experiences, testimonials, projects };
+export { services, stack, experiences, testimonials, projects };

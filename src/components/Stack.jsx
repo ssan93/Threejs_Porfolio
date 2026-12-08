@@ -6,72 +6,43 @@ import { stack } from "../constants";
 import { SectionWrapper } from "../hoc";
 import { textVariant } from "../utils/motion";
 
-// Sleeve colours by area, all from the site palette.
-const sleeves = {
-  Web: { bg: "#7c4dff", ink: "#ffffff", sub: "#e4daff", label: "#f4f0e8", labelInk: "#4b2fb8" },
-  "Web and mobile": { bg: "#f4f0e8", ink: "#14102a", sub: "#5a5370", label: "#7c4dff", labelInk: "#ffffff" },
-  Mobile: { bg: "#f4f0e8", ink: "#14102a", sub: "#5a5370", label: "#7c4dff", labelInk: "#ffffff" },
-  Backend: { bg: "#1a1438", ink: "#ffffff", sub: "#b9b2dc", label: "#b79bff", labelInk: "#14102a" },
-  Data: { bg: "#1a1438", ink: "#ffffff", sub: "#b9b2dc", label: "#b79bff", labelInk: "#14102a" },
-  Infra: { bg: "#2c294c", ink: "#ffffff", sub: "#c4bfe0", label: "#f4f0e8", labelInk: "#2c294c" },
-  AI: { bg: "#b79bff", ink: "#14102a", sub: "#3d2f73", label: "#14102a", labelInk: "#ffffff" },
+// Colours by area, all from the site palette. Spines alternate between
+// two shades of their area so the shelf reads like a row of real records.
+const palette = {
+  Web: { cover: "#7c4dff", ink: "#ffffff", sub: "#e4daff", label: "#f4f0e8", spines: ["#7c4dff", "#6a3de8"] },
+  "Web and mobile": { cover: "#f4f0e8", ink: "#14102a", sub: "#5a5370", label: "#7c4dff", spines: ["#efe9dc", "#e2dacb"] },
+  Mobile: { cover: "#f4f0e8", ink: "#14102a", sub: "#5a5370", label: "#7c4dff", spines: ["#e9e2d3", "#f4f0e8"] },
+  Backend: { cover: "#1a1438", ink: "#ffffff", sub: "#b9b2dc", label: "#b79bff", spines: ["#241c4d", "#1a1438"] },
+  Data: { cover: "#1a1438", ink: "#ffffff", sub: "#b9b2dc", label: "#b79bff", spines: ["#2a2160", "#1f1847"] },
+  Infra: { cover: "#2c294c", ink: "#ffffff", sub: "#c4bfe0", label: "#f4f0e8", spines: ["#37335e", "#2c294c"] },
+  AI: { cover: "#b79bff", ink: "#14102a", sub: "#3d2f73", label: "#14102a", spines: ["#b79bff", "#a385f5"] },
 };
+const colours = (tech) => palette[tech.area] ?? palette.Infra;
+
+// Slight, fixed variation in spine size, like a real shelf.
+const spineHeights = [100, 94, 98, 90, 100, 96, 92, 100, 95, 99, 91, 97, 100, 93];
+const spineWidths = [46, 40, 52, 48, 38, 44, 50, 42, 46, 40, 44, 48, 42, 46];
 
 const longestWord = (name) =>
   Math.max(...name.split(" ").map((w) => w.length));
 
-const Record = ({ tech, index, active, onSelect, onKeyNav, buttonRef }) => {
-  const c = sleeves[tech.area] ?? sleeves.Infra;
+const Cover = ({ tech, index }) => {
+  const c = colours(tech);
   return (
-    <li className={`crate-slot ${active ? "is-active" : ""}`}>
-      <button
-        ref={buttonRef}
-        type="button"
-        className="crate-item"
-        aria-pressed={active}
-        aria-label={`${tech.name}, ${tech.area}`}
-        onClick={() => onSelect(index)}
-        onMouseEnter={() => onSelect(index)}
-        onFocus={() => onSelect(index)}
-        onKeyDown={onKeyNav}
+    <div className="wall-cover" style={{ background: c.cover, color: c.ink }}>
+      <span className="text-[11px] tracking-[0.16em] uppercase" style={{ color: c.sub }}>
+        {tech.area}
+      </span>
+      <span className="wall-cover-title" style={{ "--chars": longestWord(tech.name) }}>
+        {tech.name}
+      </span>
+      <span
+        className="text-[11px] tracking-[0.16em] uppercase tabular-nums"
+        style={{ color: c.sub }}
       >
-        <span className="vinyl" aria-hidden="true">
-          <span className="vinyl-disc">
-            <span
-              className="vinyl-label"
-              style={{ background: c.label, color: c.labelInk }}
-            >
-              <span className="vinyl-label-text">{tech.name}</span>
-            </span>
-          </span>
-        </span>
-
-        <span
-          className="sleeve"
-          style={{ background: c.bg, color: c.ink }}
-          aria-hidden="true"
-        >
-          <span
-            className="text-[11px] tracking-[0.16em] uppercase"
-            style={{ color: c.sub }}
-          >
-            {tech.area}
-          </span>
-          <span
-            className="sleeve-title"
-            style={{ "--chars": longestWord(tech.name) }}
-          >
-            {tech.name}
-          </span>
-          <span
-            className="text-[11px] tracking-[0.16em] uppercase tabular-nums"
-            style={{ color: c.sub }}
-          >
-            No. {String(index + 1).padStart(2, "0")}
-          </span>
-        </span>
-      </button>
-    </li>
+        No. {String(index + 1).padStart(2, "0")}
+      </span>
+    </div>
   );
 };
 
@@ -79,14 +50,15 @@ const Stack = () => {
   const [active, setActive] = useState(0);
   const refs = useRef([]);
   const tech = stack[active];
+  const c = colours(tech);
 
-  const onKeyNav = (e) => {
+  const onKeyDown = (e) => {
     const dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
     if (!dir) return;
     e.preventDefault();
     const next = (active + dir + stack.length) % stack.length;
+    setActive(next);
     refs.current[next]?.focus();
-    refs.current[next]?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
   };
 
   return (
@@ -94,50 +66,81 @@ const Stack = () => {
       <motion.div variants={textVariant()}>
         <h2 className={styles.sectionHeadText}>The stack.</h2>
         <p className={styles.sectionIntro}>
-          The tools I ship with. Pull a record out to see where I used it.
+          The tools I ship with. Pick a record off the shelf to see where I
+          used it.
         </p>
       </motion.div>
 
-      <div className="crate mt-12">
-        <ul className="crate-row">
-          {stack.map((t, i) => (
-            <Record
-              key={t.name}
-              tech={t}
-              index={i}
-              active={i === active}
-              onSelect={setActive}
-              onKeyNav={onKeyNav}
-              buttonRef={(el) => (refs.current[i] = el)}
-            />
-          ))}
-        </ul>
-      </div>
-
-      <div
-        className="mt-8 grid gap-4 md:grid-cols-[auto_1fr] md:items-baseline md:gap-10 border-t border-white/10 pt-6"
-        aria-live="polite"
-      >
-        <p className="text-secondary text-[14px]">
-          Now playing{" "}
-          <span className="tabular-nums">
-            {active + 1}/{stack.length}
-          </span>
-        </p>
-        <div>
-          <h3 className="text-white text-[28px] font-bold leading-tight">
-            {tech.name}
-            <span className="ml-3 align-middle text-[14px] font-medium text-[#b79bff]">
+      <div className="record-wall mt-12">
+        {/* The wall: the chosen record, face out, with its vinyl pulled. */}
+        <div className="wall">
+          <div className="wall-info" aria-live="polite">
+            <p className="text-[12px] tracking-[0.16em] uppercase text-[#b79bff]">
               {tech.area}
-            </span>
-          </h3>
-          <p className="mt-2 text-white-100/85 text-[16px] leading-[26px] max-w-[60ch]">
-            {tech.text}
-          </p>
-          <p className="mt-3 text-secondary text-[15px]">
-            Used in{" "}
-            <span className="text-white-100">{tech.usedIn.join(", ")}</span>
-          </p>
+            </p>
+            <h3 className="mt-2 text-white font-black text-[clamp(32px,4vw,48px)] leading-[1] tracking-[-0.02em] uppercase">
+              {tech.name}
+            </h3>
+            <p className="mt-4 text-white-100/85 text-[16px] leading-[25px] max-w-[34ch]">
+              {tech.text}
+            </p>
+            <p className="mt-3 text-secondary text-[15px] leading-[23px]">
+              Used in{" "}
+              <span className="text-white-100">{tech.usedIn.join(", ")}</span>
+            </p>
+          </div>
+
+          <div className="wall-record" key={tech.name} aria-hidden="true">
+            <div className="wall-vinyl">
+              <div className="wall-disc">
+                <span className="wall-label" style={{ background: c.label }} />
+              </div>
+            </div>
+            <Cover tech={tech} index={active} />
+            <svg className="wall-arm" viewBox="0 0 60 150" fill="none">
+              <circle cx="44" cy="14" r="9" fill="#2c294c" stroke="#aaa6c3" strokeWidth="2" />
+              <circle cx="44" cy="14" r="3" fill="#aaa6c3" />
+              <path d="M44 14 L40 104 L26 132" stroke="#cfc9ef" strokeWidth="3" strokeLinecap="round" />
+              <rect x="18" y="128" width="14" height="10" rx="2" transform="rotate(30 25 133)" fill="#cfc9ef" />
+            </svg>
+          </div>
+        </div>
+
+        {/* The shelf: one line of records, spine out, like books. */}
+        <div className="shelf">
+          <ul className="shelf-row" role="list">
+            {stack.map((t, i) => {
+              const tc = colours(t);
+              const isActive = i === active;
+              const bg = tc.spines[i % 2];
+              const dark = ["Backend", "Data", "Infra", "Web"].includes(t.area);
+              return (
+                <li key={t.name} className="shelf-slot">
+                  <button
+                    ref={(el) => (refs.current[i] = el)}
+                    type="button"
+                    className={`spine ${isActive ? "is-active" : ""}`}
+                    style={{
+                      background: bg,
+                      color: dark ? "#ffffff" : "#14102a",
+                      height: `${spineHeights[i]}%`,
+                      "--w": spineWidths[i],
+                    }}
+                    aria-pressed={isActive}
+                    aria-label={`${t.name}, ${t.area}`}
+                    onClick={() => setActive(i)}
+                    onKeyDown={onKeyDown}
+                  >
+                    <span className="spine-text">{t.name}</span>
+                    <span className="spine-tip" aria-hidden="true">
+                      {t.name}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="shelf-plank" aria-hidden="true" />
         </div>
       </div>
     </>

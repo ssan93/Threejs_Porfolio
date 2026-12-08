@@ -35,6 +35,7 @@ import sevenweb from "./company/7web.png";
 import luxolis from "./company/luxolis.png";
 import sfeir from "./company/sfeir.jpeg";
 import selligent from "./company/selligent.jpeg";
+import golfn from "./company/golfn.png";
 
 import carrent from "./carrent.png";
 import jobit from "./jobit.png";
@@ -43,6 +44,8 @@ import wedlive from "./wedlive.png";
 import wedlivefront from "./wedlivefront.png";
 import bizkiz from "./bizkiz.png";
 import lv from "./lv.jpeg";
+import hecmap from "./hecmap.jpg";
+import lacet from "./lacet.jpg";
 import loader from "./loader.gif";
 import profilepic from "./steven-pic.png";
 
@@ -82,6 +85,7 @@ export {
   luxolis,
   sfeir,
   selligent,
+  golfn,
   carrent,
   jobit,
   tripguide,
@@ -89,6 +93,8 @@ export {
   wedlivefront,
   bizkiz,
   lv,
+  hecmap,
+  lacet,
   loader,
   profilepic,
 };

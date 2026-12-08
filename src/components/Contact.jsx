@@ -10,11 +10,18 @@ import { styles } from "../styles";
 import { EarthCanvas } from "./canvas";
 import { SectionWrapper } from "../hoc";
 import { slideIn } from "../utils/motion";
+import { buttonPrimary } from "./ui";
+
+const field =
+  "bg-tertiary py-4 px-5 placeholder:text-secondary/70 text-white rounded-lg border border-white/10 font-medium outline-none transition-[border-color,box-shadow] duration-200 focus:border-[#915EFF] focus:ring-2 focus:ring-[#915EFF]/30 aria-[invalid=true]:border-[#ff8a8a]";
 
 const ContactSchema = z.object({
-  name: z.string().min(3, "Name must be at least 3 characters long"),
-  email: z.string().email(),
-  message: z.string().min(10, "Message must be at least 10 characters long"),
+  name: z.string().trim().min(2, "Add your name."),
+  email: z.string().trim().email("Enter an email like jane@company.com."),
+  message: z
+    .string()
+    .trim()
+    .min(10, "Add a little more detail (10 characters or more)."),
 });
 
 const Contact = () => {
@@ -22,6 +29,7 @@ const Contact = () => {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(ContactSchema),
@@ -45,14 +53,15 @@ const Contact = () => {
       .then(
         () => {
           setLoading(false);
-          toast.success(
-            "Thank you. I will get back to you as soon as possible."
-          );
+          reset();
+          toast.success("Message sent. I'll reply within a couple of days.");
         },
         (error) => {
           setLoading(false);
           console.error(error);
-          toast.error("Ahh, something went wrong. Please try again.");
+          toast.error(
+            "The message didn't send. Try again, or email san.steven97@gmail.com."
+          );
         }
       );
   };
@@ -65,57 +74,73 @@ const Contact = () => {
         variants={slideIn("left", "tween", 0.2, 0.5)}
         className="flex-[0.75] bg-black-100 p-8 rounded-2xl"
       >
-        <p className={styles.sectionSubText}>Get in touch</p>
-        <h3 className={styles.sectionHeadText}>Contact.</h3>
+        <h2 className={styles.sectionHeadText}>Let's talk.</h2>
+        <p className="mt-4 text-secondary text-[16px] leading-[26px]">
+          Open to a full-time role or a freelance mission. Write here, or email{" "}
+          <a
+            href="mailto:san.steven97@gmail.com"
+            className="text-white underline decoration-[#915EFF] underline-offset-4 hover:decoration-white"
+          >
+            san.steven97@gmail.com
+          </a>
+          .
+        </p>
 
         <form
           onSubmit={handleSubmit(onSubmit)}
-          className="mt-12 flex flex-col gap-8"
+          className="mt-10 flex flex-col gap-6"
+          noValidate
         >
           <label className="flex flex-col">
-            <span className="text-white font-medium mb-4">Your Name</span>
+            <span className="text-white font-medium mb-3">Name</span>
             <input
               {...register("name")}
+              aria-invalid={errors.name ? "true" : "false"}
               name="name"
-              placeholder="What's your good name?"
-              className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium"
+              placeholder="Jane Martin"
+              autoComplete="name"
+              className={field}
             />
             {errors.name && (
-              <p className="text-red-500 text-sm">{errors.name.message}</p>
+              <p className="mt-2 text-[#ff8a8a] text-sm">{errors.name.message}</p>
             )}
           </label>
           <label className="flex flex-col">
-            <span className="text-white font-medium mb-4">Your email</span>
+            <span className="text-white font-medium mb-3">Email</span>
             <input
               {...register("email")}
+              aria-invalid={errors.email ? "true" : "false"}
               name="email"
-              placeholder="What's your web address?"
-              className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium"
+              type="email"
+              placeholder="jane@company.com"
+              autoComplete="email"
+              className={field}
             />
             {errors.email && (
-              <p className="text-red-500 text-sm">{errors.email.message}</p>
+              <p className="mt-2 text-[#ff8a8a] text-sm">{errors.email.message}</p>
             )}
           </label>
           <label className="flex flex-col">
-            <span className="text-white font-medium mb-4">Your Message</span>
+            <span className="text-white font-medium mb-3">Message</span>
             <textarea
               {...register("message")}
+              aria-invalid={errors.message ? "true" : "false"}
               rows={7}
               name="message"
-              placeholder="What you want to say?"
-              className="bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium"
+              placeholder="The role or project, and how I can help"
+              className={field}
             />
             {errors.message && (
-              <p className="text-red-500 text-sm">{errors.message.message}</p>
+              <p className="mt-2 text-[#ff8a8a] text-sm">{errors.message.message}</p>
             )}
           </label>
 
           <button
             disabled={loading}
             type="submit"
-            className="bg-tertiary py-3 px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary"
+            className={`${buttonPrimary} w-fit disabled:opacity-60 disabled:cursor-wait`}
           >
-            {loading ? "Sending..." : "Send"}
+            {loading ? "Sending…" : "Send message"}
           </button>
         </form>
       </motion.div>

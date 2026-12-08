@@ -1,15 +1,15 @@
 export const textVariant = (delay) => {
   return {
     hidden: {
-      y: -50,
+      y: 16,
       opacity: 0,
     },
     show: {
       y: 0,
       opacity: 1,
       transition: {
-        type: "spring",
-        duration: 1,
+        duration: 0.6,
+        ease: [0.16, 1, 0.3, 1],
         delay: delay,
       },
     },

@@ -1,42 +1,21 @@
 import {
-  mobile,
-  backend,
-  creator,
-  web,
-  javascript,
-  typescript,
-  html,
-  css,
-  reactjs,
-  redux,
-  tailwind,
-  nodejs,
-  mongodb,
-  git,
-  figma,
-  docker,
-  meta,
-  starbucks,
-  tesla,
-  shopify,
-  carrent,
-  jobit,
-  tripguide,
-  threejs,
   sevenweb,
   sfeir,
   selligent,
-  nextjs,
-  mui,
-  postgresql,
-  wedlive,
+  luxolis,
+  golfn,
+  wedlivefront,
   bizkiz,
   lv,
-  wedlivefront,
-  luxolis,
+  hecmap,
+  lacet,
 } from "../assets";
 
 export const navLinks = [
+  {
+    id: "do",
+    title: "What I do",
+  },
   {
     id: "projects",
     title: "Projects",
@@ -46,116 +25,74 @@ export const navLinks = [
     title: "Work",
   },
   {
+    id: "stack",
+    title: "Stack",
+  },
+  {
     id: "contact",
     title: "Contact",
   },
 ];
 
+// "What I do": three numbered cards, each tied to the tools used for real.
 const services = [
   {
-    title: "Frontend",
-    icon: web,
+    title: "Web",
+    text: "Next.js and React front ends with Node.js APIs and PostgreSQL behind them, deployed on AWS.",
+    chips: ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL"],
   },
   {
-    title: "Backend",
-    icon: backend,
+    title: "Mobile",
+    text: "React Native and Expo apps for iOS and Android, from the first screen to the stores. Golfn ships this way.",
+    chips: ["React Native", "Expo", "Redis", "RabbitMQ"],
   },
   {
-    title: "Devops",
-    icon: mobile,
+    title: "AI",
+    text: "Claude wired into real apps over MCP. It proposes, a person approves.",
+    chips: ["Claude", "MCP"],
   },
 ];
 
-const technologies = [
-  // {
-  //   name: "HTML 5",
-  //   icon: html,
-  // },
-  // {
-  //   name: "CSS 3",
-  //   icon: css,
-  // },
-  // {
-  //   name: "JavaScript",
-  //   icon: javascript,
-  // },
-  {
-    name: "Next JS",
-    icon: nextjs,
-    link: "https://nextjs.org/",
-  },
-  {
-    name: "React JS",
-    icon: reactjs,
-    link: "https://react.dev/",
-  },
-  {
-    name: "TypeScript",
-    icon: typescript,
-    link: "https://www.typescriptlang.org/",
-  },
-  {
-    name: "Tailwind CSS",
-    icon: tailwind,
-    link: "https://tailwindcss.com/",
-  },
-  // {
-  //   name: "Material UI",
-  //   icon: mui,
-  // },
-  {
-    name: "Node JS",
-    icon: nodejs,
-    link: "https://nodejs.org/",
-  },
-  {
-    name: "PostgreSQL",
-    icon: postgresql,
-    link: "https://www.postgresql.org/",
-  },
-  // {
-  //   name: "git",
-  //   icon: git,
-  // },
-  // {
-  //   name: "figma",
-  //   icon: figma,
-  // },
-  // {
-  //   name: "docker",
-  //   icon: docker,
-  // },
+// "The stack" book: one page per technology, each tied to where it was used.
+const stack = [
+  { name: "React", area: "Web", text: "Interfaces built from components.", usedIn: ["WedLive", "Lacet", "Business Cases"] },
+  { name: "Next.js", area: "Web", text: "React sites that load fast and rank.", usedIn: ["WedLive", "Lacet", "Business Cases"] },
+  { name: "TypeScript", area: "Web and mobile", text: "Types across the app, the API and the workers.", usedIn: ["Golfn", "Lacet", "WedLive"] },
+  { name: "React Native", area: "Mobile", text: "One codebase for iOS and Android.", usedIn: ["Golfn", "Pepper Drills"] },
+  { name: "Expo", area: "Mobile", text: "Builds, updates and native modules.", usedIn: ["Golfn", "Pepper Drills"] },
+  { name: "Node.js", area: "Backend", text: "APIs and the background workers behind them.", usedIn: ["Golfn", "LV smartwatch"] },
+  { name: "PostgreSQL", area: "Data", text: "The main database behind the apps.", usedIn: ["Golfn", "WedLive"] },
+  { name: "Redis", area: "Data", text: "Caching and fast shared state.", usedIn: ["Golfn", "Pepper Drills"] },
+  { name: "RabbitMQ", area: "Infra", text: "Messages between the API and the workers.", usedIn: ["Golfn"] },
+  { name: "AWS", area: "Infra", text: "Hosting, storage and access roles.", usedIn: ["Golfn", "Luxolis"] },
+  { name: "Docker", area: "Infra", text: "Every Golfn service ships as a container.", usedIn: ["Golfn"] },
+  { name: "Claude", area: "AI", text: "Proposes training sessions; the player accepts or refuses.", usedIn: ["Pepper Drills"] },
+  { name: "MCP", area: "AI", text: "A server behind OAuth that Claude connects to.", usedIn: ["Pepper Drills"] },
 ];
-const technologiesMobile = [
-  {
-    name: "React JS",
-    icon: reactjs,
-  },
-  {
-    name: "Next JS",
-    icon: nextjs,
-  },
-  {
-    name: "TypeScript",
-    icon: typescript,
-  },
-  {
-    name: "Material UI",
-    icon: mui,
-  },
-];
+
 const experiences = [
+  {
+    title: "Full Stack Engineer",
+    company_name: "The Spider · consulting for Golfn",
+    icon: golfn,
+    iconBg: "#000000",
+    date: "Feb 2025 – Present",
+    points: [
+      "Building Golfn, a golf gaming app, across the stack: React Native and Expo mobile app, Node.js and PostgreSQL API",
+      "Background workers on RabbitMQ, Stripe payments and the GHIN golf handicap integration",
+    ],
+  },
   {
     title: "Freelance Software Engineer",
     company_name: "7web Consulting",
     company_website: "https://www.7webconsulting.com",
     icon: sevenweb,
     iconBg: "#000000",
-    date: "July 2023 - Present",
+    date: "Jul 2023 – Present",
     points: [
-      "Building and maintaining websites for small businesses and startups",
-      "Optimizing websites for speed and search engine optimization",
-      "Commercialization of a web application for live usage in weddings",
+      "WedLive: a live photo slideshow for weddings, sold to couples",
+      "Lacet and the HEC MBA Tournament map: products built end to end, from design to deploy",
+      "Websites for small businesses and startups, tuned for speed and search",
     ],
   },
   {
@@ -164,7 +101,7 @@ const experiences = [
     icon: luxolis,
     company_website: "https://luxolis.ai/",
     iconBg: "#000000",
-    date: "April 2024 - May 2024",
+    date: "Apr – May 2024",
     points: [
       "Integrated video capture and scene scan functionalities into the 3D Scan App",
       "Optimized web and mobile apps, improving scan quality by 25%",
@@ -177,7 +114,7 @@ const experiences = [
     icon: sfeir,
     company_website: "https://www.sfeir.com",
     iconBg: "#000000",
-    date: "September 2020 - August 2023",
+    date: "Sep 2020 – Aug 2023",
     points: [
       "Developing and maintaining web applications using React.js and other related technologies.",
       "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
@@ -191,7 +128,7 @@ const experiences = [
     company_website: "https://www.selligent.com",
     icon: selligent,
     iconBg: "#000000",
-    date: "September 2019 - August 2020",
+    date: "Sep 2019 – Aug 2020",
     points: [
       "Conception and optimization of databases for clients",
       "Technical realization of automated marketing campaign scenarios",
@@ -200,52 +137,30 @@ const experiences = [
   },
 ];
 
-const testimonials = [
-  // {
-  //   testimonial:
-  //     "I thought it was impossible to make a website as beautiful as our product, but Rick proved me wrong.",
-  //   name: "Sara Lee",
-  //   designation: "CFO",
-  //   company: "Acme Co",
-  //   image: "https://randomuser.me/api/portraits/women/4.jpg",
-  // },
-  // {
-  //   testimonial:
-  //     "I've never met a web developer who truly cares about their clients' success like Rick does.",
-  //   name: "Chris Brown",
-  //   designation: "COO",
-  //   company: "DEF Corp",
-  //   image: "https://randomuser.me/api/portraits/men/5.jpg",
-  // },
-  // {
-  //   testimonial:
-  //     "After Rick optimized our website, our traffic increased by 50%. We can't thank them enough!",
-  //   name: "Lisa Wang",
-  //   designation: "CTO",
-  //   company: "456 Enterprises",
-  //   image: "https://randomuser.me/api/portraits/women/6.jpg",
-  // },
-];
+const testimonials = [];
 
 const projects = [
+  {
+    name: "HEC MBA Tournament map",
+    description:
+      "Interactive 3D map of the HEC Paris campus for the MBA Tournament. Tap a venue to see its match schedule, then follow walking directions. Installs as an app.",
+    tags: ["threejs", "openstreetmap", "pwa"],
+    image: hecmap,
+    project_link: "https://hec-mbat-map.vercel.app",
+  },
+  {
+    name: "Lacet",
+    description:
+      "Concept brand for a road bike, told as one scroll-driven film: studio, mountain pass, exploded view. In English and French.",
+    tags: ["nextjs", "typescript", "scroll-film"],
+    image: lacet,
+    status: "Not live yet",
+  },
   {
     name: "WedLive",
     description:
       "Web application to provide images for a live slideshow during weddings and other events",
-    tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "firebase",
-        color: "green-text-gradient",
-      },
-      {
-        name: "mui",
-        color: "pink-text-gradient",
-      },
-    ],
+    tags: ["react", "firebase", "mui"],
     image: wedlivefront,
     project_link: "https://wedlive.steven-san.com",
   },
@@ -253,52 +168,18 @@ const projects = [
     name: "Business Cases",
     description:
       "Tool to centralize business cases and be able to share them easily with clients",
-    tags: [
-      {
-        name: "nextjs",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "strapi",
-        color: "green-text-gradient",
-      },
-      {
-        name: "mui",
-        color: "pink-text-gradient",
-      },
-    ],
+    tags: ["nextjs", "strapi", "mui"],
     image: bizkiz,
-    // source_code_link: "https://github.com/",
+    status: "Internal tool",
   },
   {
     name: "Tambour Horizon Light Up",
     description: "Developed Backend services for the LV Smartwatch",
-    tags: [
-      {
-        name: "nodejs",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "express",
-        color: "green-text-gradient",
-      },
-      {
-        name: "googlecloud",
-        color: "pink-text-gradient",
-      },
-    ],
+    tags: ["nodejs", "express", "googlecloud"],
     image: lv,
     project_link:
       "https://eu.louisvuitton.com/eng-e1/products/tambour-horizon-light-up-connected-watch-nvprod3420006v/QBB187",
-    // source_code_link: "https://github.com/",
   },
 ];
 
-export {
-  services,
-  technologies,
-  technologiesMobile,
-  experiences,
-  testimonials,
-  projects,
-};
+export { services, stack, experiences, testimonials, projects };

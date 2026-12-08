@@ -9,19 +9,22 @@ import { textVariant } from "../utils/motion";
 // Colours by area, all from the site palette. Spines alternate between
 // two shades of their area so the shelf reads like a row of real records.
 const palette = {
-  Web: { cover: "#7c4dff", ink: "#ffffff", sub: "#e4daff", label: "#f4f0e8", spines: ["#7c4dff", "#6a3de8"] },
-  "Web and mobile": { cover: "#f4f0e8", ink: "#14102a", sub: "#5a5370", label: "#7c4dff", spines: ["#efe9dc", "#e2dacb"] },
-  Mobile: { cover: "#f4f0e8", ink: "#14102a", sub: "#5a5370", label: "#7c4dff", spines: ["#e9e2d3", "#f4f0e8"] },
-  Backend: { cover: "#1a1438", ink: "#ffffff", sub: "#b9b2dc", label: "#b79bff", spines: ["#241c4d", "#1a1438"] },
-  Data: { cover: "#1a1438", ink: "#ffffff", sub: "#b9b2dc", label: "#b79bff", spines: ["#2a2160", "#1f1847"] },
-  Infra: { cover: "#2c294c", ink: "#ffffff", sub: "#c4bfe0", label: "#f4f0e8", spines: ["#37335e", "#2c294c"] },
-  AI: { cover: "#b79bff", ink: "#14102a", sub: "#3d2f73", label: "#14102a", spines: ["#b79bff", "#a385f5"] },
+  Web: { short: "Web", accent: "#f4f0e8", accentInk: "#4b2fb8", cover: "#7c4dff", ink: "#ffffff", sub: "#e4daff", label: "#f4f0e8", spines: ["#7c4dff", "#6a3de8"] },
+  "Web and mobile": { short: "Web", accent: "#7c4dff", accentInk: "#ffffff", cover: "#f4f0e8", ink: "#14102a", sub: "#5a5370", label: "#7c4dff", spines: ["#efe9dc", "#e2dacb"] },
+  Mobile: { short: "App", accent: "#7c4dff", accentInk: "#ffffff", cover: "#f4f0e8", ink: "#14102a", sub: "#5a5370", label: "#7c4dff", spines: ["#e9e2d3", "#f4f0e8"] },
+  Backend: { short: "API", accent: "#b79bff", accentInk: "#14102a", cover: "#1a1438", ink: "#ffffff", sub: "#b9b2dc", label: "#b79bff", spines: ["#241c4d", "#1a1438"] },
+  Data: { short: "Data", accent: "#b79bff", accentInk: "#14102a", cover: "#1a1438", ink: "#ffffff", sub: "#b9b2dc", label: "#b79bff", spines: ["#2a2160", "#1f1847"] },
+  Infra: { short: "Ops", accent: "#f4f0e8", accentInk: "#2c294c", cover: "#2c294c", ink: "#ffffff", sub: "#c4bfe0", label: "#f4f0e8", spines: ["#37335e", "#2c294c"] },
+  AI: { short: "AI", accent: "#14102a", accentInk: "#b79bff", cover: "#b79bff", ink: "#14102a", sub: "#3d2f73", label: "#14102a", spines: ["#b79bff", "#a385f5"] },
 };
 const colours = (tech) => palette[tech.area] ?? palette.Infra;
 
 // Slight, fixed variation in spine size, like a real shelf.
 const spineHeights = [100, 94, 98, 90, 100, 96, 92, 100, 95, 99, 91, 97, 100, 93];
 const spineWidths = [46, 40, 52, 48, 38, 44, 50, 42, 46, 40, 44, 48, 42, 46];
+
+// Each spine gets one of a few printed designs, like a real shelf.
+const ornaments = ["bands", "block", "dot", "frame"];
 
 const longestWord = (name) =>
   Math.max(...name.split(" ").map((w) => w.length));
@@ -119,19 +122,31 @@ const Stack = () => {
                   <button
                     ref={(el) => (refs.current[i] = el)}
                     type="button"
-                    className={`spine ${isActive ? "is-active" : ""}`}
+                    className={`spine spine--${ornaments[i % ornaments.length]} ${
+                      isActive ? "is-active" : ""
+                    }`}
                     style={{
                       background: bg,
                       color: dark ? "#ffffff" : "#14102a",
-                      height: `${spineHeights[i]}%`,
-                      "--w": spineWidths[i],
+                      height: `${spineHeights[i % spineHeights.length]}%`,
+                      "--w": spineWidths[i % spineWidths.length],
+                      "--accent": tc.accent,
+                      "--accent-ink": tc.accentInk,
                     }}
                     aria-pressed={isActive}
                     aria-label={`${t.name}, ${t.area}`}
                     onClick={() => setActive(i)}
                     onKeyDown={onKeyDown}
                   >
-                    <span className="spine-text">{t.name}</span>
+                    <span className="spine-num tabular-nums">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="spine-band" />
+                    <span className={`spine-text ${t.name.length > 9 ? "is-long" : ""}`}>
+                      {t.name}
+                    </span>
+                    <span className="spine-band" />
+                    <span className="spine-foot">{tc.short}</span>
                     <span className="spine-tip" aria-hidden="true">
                       {t.name}
                     </span>

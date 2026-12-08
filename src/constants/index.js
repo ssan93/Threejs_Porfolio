@@ -38,7 +38,7 @@ export const navLinks = [
 const services = [
   {
     title: "Web",
-    text: "Next.js and React front ends with Node.js APIs and PostgreSQL behind them, deployed on Vercel or AWS.",
+    text: "Next.js and React front ends with Node.js APIs and PostgreSQL behind them, deployed on AWS.",
     chips: ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL"],
   },
   {
@@ -66,7 +66,6 @@ const stack = [
   { name: "RabbitMQ", area: "Infra", text: "Messages between the API and the workers.", usedIn: ["Golfn"] },
   { name: "AWS", area: "Infra", text: "Hosting, storage and access roles.", usedIn: ["Golfn", "Luxolis"] },
   { name: "Docker", area: "Infra", text: "Every Golfn service ships as a container.", usedIn: ["Golfn"] },
-  { name: "Vercel", area: "Infra", text: "Deploys for the web projects.", usedIn: ["HEC MBA map", "7web Consulting"] },
   { name: "Claude", area: "AI", text: "Proposes training sessions; the player accepts or refuses.", usedIn: ["Pepper Drills"] },
   { name: "MCP", area: "AI", text: "A server behind OAuth that Claude connects to.", usedIn: ["Pepper Drills"] },
 ];

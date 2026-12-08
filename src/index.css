@@ -387,13 +387,13 @@ html {
   align-items: flex-end;
   justify-content: center;
   gap: 3px;
-  height: calc(clamp(120px, 15vw, 180px));
+  height: clamp(200px, 17vw, 240px);
   list-style: none;
   padding: 0 12px;
 }
 @media (max-width: 640px) {
   .shelf-row {
-    height: 130px;
+    height: 178px;
     gap: 2px;
     padding: 0;
   }
@@ -407,8 +407,10 @@ html {
   position: relative;
   width: calc(var(--w) * var(--k) * 1px);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  gap: 6px;
+  padding: 8px 0 7px;
   border-radius: 2px 2px 0 0;
   transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), filter 300ms ease-out;
   -webkit-tap-highlight-color: transparent;
@@ -426,21 +428,47 @@ html {
   transform: translateY(-18px);
   filter: brightness(1.08);
 }
-/* Cardboard edges: light on the left, shade on the right. */
+/* Rounded-spine light, cardboard edges and a little wear at the top. */
 .spine::before {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.14) 0 1px,
-    transparent 1px calc(100% - 2px),
-    rgba(0, 0, 0, 0.2) calc(100% - 2px)
-  );
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 6%),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.16) 0 1px,
+      rgba(255, 255, 255, 0.07) 18%,
+      transparent 42%,
+      rgba(0, 0, 0, 0.06) 78%,
+      rgba(0, 0, 0, 0.24) calc(100% - 2px)
+    );
+}
+.spine > span {
+  position: relative;
+}
+.spine-num {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  opacity: 0.75;
+}
+/* Default print: thin double rules above and below the title. */
+.spine-band {
+  flex: none;
+  width: 64%;
+  height: 5px;
+  border-top: 1px solid var(--accent);
+  border-bottom: 1px solid var(--accent);
+  opacity: 0.8;
 }
 .spine-text {
+  flex: 1;
+  min-height: 0;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   font-weight: 700;
@@ -449,7 +477,71 @@ html {
   text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
-  max-height: 88%;
+  text-align: center;
+}
+.spine-text.is-long {
+  font-size: clamp(9px, calc(10.5px * var(--k) + 2px), 11.5px);
+  letter-spacing: 0.05em;
+}
+.spine-foot {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+/* Print 2: a solid block at the foot, like a label strip. */
+.spine--block .spine-band {
+  display: none;
+}
+.spine--block .spine-foot {
+  align-self: stretch;
+  margin-bottom: -7px;
+  padding: 7px 0 8px;
+  text-align: center;
+  background: var(--accent);
+  color: var(--accent-ink);
+  opacity: 1;
+}
+/* Print 3: a round logo mark under the number. */
+.spine--dot .spine-band:first-of-type {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.9;
+}
+.spine--dot .spine-band:last-of-type {
+  width: 40%;
+  height: 0;
+  border-bottom: 0;
+}
+/* Print 4: a thin frame printed around the title. */
+.spine--frame::after {
+  content: "";
+  position: absolute;
+  inset: 22px 4px 22px;
+  border: 1px solid var(--accent);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.spine--frame .spine-band {
+  visibility: hidden;
+}
+@media (max-width: 640px) {
+  .spine {
+    gap: 4px;
+    padding: 6px 0 5px;
+  }
+  .spine-foot,
+  .spine--frame::after {
+    display: none;
+  }
+  .spine-num {
+    font-size: 8px;
+  }
 }
 .spine-tip {
   position: absolute;

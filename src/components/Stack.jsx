@@ -1,10 +1,11 @@
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
 import { styles } from "../styles";
 import { stack } from "../constants";
 import { SectionWrapper } from "../hoc";
 import { textVariant } from "../utils/motion";
+import { createLofi } from "../utils/lofi";
 
 // Colours by area, all from the site palette. Spines alternate between
 // two shades of their area so the shelf reads like a row of real records.
@@ -51,16 +52,56 @@ const Cover = ({ tech, index }) => {
 
 const Stack = () => {
   const [active, setActive] = useState(0);
+  const [playing, setPlaying] = useState(false);
   const refs = useRef([]);
+  const player = useRef(null);
   const tech = stack[active];
   const c = colours(tech);
+
+  const audio = () => (player.current ??= createLofi());
+
+  // Choosing a record only plays it once the visitor has turned music on.
+  const select = useCallback(
+    (i) => {
+      setActive(i);
+      if (playing) audio().play(i);
+    },
+    [playing]
+  );
+
+  const toggle = () => {
+    if (playing) {
+      audio().stop();
+      setPlaying(false);
+    } else {
+      audio().play(active);
+      setPlaying(true);
+    }
+  };
+
+  const step = (dir) => select((active + dir + stack.length) % stack.length);
+
+  // Quiet when the tab is in the background, and on leaving the page.
+  useEffect(() => {
+    const onHide = () => {
+      if (document.hidden && player.current) {
+        player.current.stop();
+        setPlaying(false);
+      }
+    };
+    document.addEventListener("visibilitychange", onHide);
+    return () => {
+      document.removeEventListener("visibilitychange", onHide);
+      player.current?.close();
+    };
+  }, []);
 
   const onKeyDown = (e) => {
     const dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
     if (!dir) return;
     e.preventDefault();
     const next = (active + dir + stack.length) % stack.length;
-    setActive(next);
+    select(next);
     refs.current[next]?.focus();
   };
 
@@ -74,7 +115,7 @@ const Stack = () => {
         </p>
       </motion.div>
 
-      <div className="record-wall mt-12">
+      <div className={`record-wall mt-12 ${playing ? "is-playing" : ""}`}>
         {/* The wall: the chosen record, face out, with its vinyl pulled. */}
         <div className="wall">
           <div className="wall-info" aria-live="polite">
@@ -107,6 +148,64 @@ const Stack = () => {
               <rect x="18" y="128" width="14" height="10" rx="2" transform="rotate(30 25 133)" fill="#cfc9ef" />
             </svg>
           </div>
+
+          <div className="player">
+            <div className="flex items-center gap-3">
+              <span
+                className="player-thumb"
+                style={{ background: c.cover, color: c.ink }}
+                aria-hidden="true"
+              >
+                {String(active + 1).padStart(2, "0")}
+              </span>
+              <div className="min-w-0">
+                <p className="text-white text-[15px] font-semibold leading-tight truncate">
+                  {tech.name}
+                </p>
+                <p className="text-secondary text-[13px] leading-tight mt-0.5 whitespace-nowrap">
+                  Lo-fi · {audio().bpm(active)} BPM
+                </p>
+              </div>
+              <span className={`eq ${playing ? "is-on" : ""}`} aria-hidden="true">
+                <i />
+                <i />
+                <i />
+                <i />
+              </span>
+            </div>
+            <div className="mt-4 flex items-center justify-center gap-3">
+              <button type="button" className="player-btn" onClick={() => step(-1)} aria-label="Previous record">
+                <svg viewBox="0 0 16 16" className="w-4 h-4" fill="currentColor" aria-hidden="true">
+                  <path d="M3 3h2v10H3zM14 3v10L6 8z" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                className="player-btn player-btn--main"
+                onClick={toggle}
+                aria-label={playing ? "Pause music" : "Play music"}
+                aria-pressed={playing}
+              >
+                {playing ? (
+                  <svg viewBox="0 0 16 16" className="w-4 h-4" fill="currentColor" aria-hidden="true">
+                    <path d="M4 3h3v10H4zM9 3h3v10H9z" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 16 16" className="w-4 h-4" fill="currentColor" aria-hidden="true">
+                    <path d="M4 2.5v11L13.5 8z" />
+                  </svg>
+                )}
+              </button>
+              <button type="button" className="player-btn" onClick={() => step(1)} aria-label="Next record">
+                <svg viewBox="0 0 16 16" className="w-4 h-4" fill="currentColor" aria-hidden="true">
+                  <path d="M11 3h2v10h-2zM2 3v10l8-5z" />
+                </svg>
+              </button>
+            </div>
+            <p className="mt-3 text-center text-[12px] text-secondary">
+              {playing ? "Pick another record to switch tracks." : "Press play for a lo-fi loop."}
+            </p>
+          </div>
         </div>
 
         {/* The shelf: one line of records, spine out, like books. */}
@@ -135,7 +234,7 @@ const Stack = () => {
                     }}
                     aria-pressed={isActive}
                     aria-label={`${t.name}, ${t.area}`}
-                    onClick={() => setActive(i)}
+                    onClick={() => select(i)}
                     onKeyDown={onKeyDown}
                   >
                     <span className="spine-num tabular-nums">

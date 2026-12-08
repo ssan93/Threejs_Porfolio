@@ -60,23 +60,61 @@ const Stack = () => {
 
   const audio = () => (player.current ??= createLofi());
 
-  // Choosing a record only plays it once the visitor has turned music on.
-  const select = useCallback(
-    (i) => {
-      setActive(i);
-      if (playing) audio().play(i);
-    },
-    [playing]
-  );
+  // One loop for the whole shelf: picking a record never changes the music.
+  const select = useCallback((i) => setActive(i), []);
 
-  const toggle = () => {
-    if (playing) {
-      audio().stop();
-      setPlaying(false);
+  const setMusic = (on) => {
+    if (on === playing) return;
+    if (on) audio().play(0);
+    else audio().stop();
+    setPlaying(on);
+  };
+  const toggle = () => setMusic(!playing);
+
+  // The tonearm: drag it onto the record to play, off to stop, or click it.
+  const REST = -26;
+  const [armDrag, setArmDrag] = useState(null); // live angle while dragging
+  const drag = useRef(null);
+
+  const pivotOf = (el) => {
+    const r = el.getBoundingClientRect();
+    return { x: r.left + r.width * 0.73, y: r.top + r.height * 0.09 };
+  };
+  const angleAt = (pivot, e) =>
+    (Math.atan2(e.clientY - pivot.y, e.clientX - pivot.x) * 180) / Math.PI;
+
+  const onArmDown = (e) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    const pivot = pivotOf(e.currentTarget);
+    drag.current = {
+      pivot,
+      start: angleAt(pivot, e),
+      from: playing ? 0 : REST,
+      x: e.clientX,
+      y: e.clientY,
+      moved: false,
+    };
+  };
+  const onArmMove = (e) => {
+    const d = drag.current;
+    if (!d) return;
+    if (!d.moved && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 4) return;
+    d.moved = true;
+    const delta = angleAt(d.pivot, e) - d.start;
+    d.angle = Math.max(REST - 8, Math.min(4, d.from + delta));
+    setArmDrag(d.angle);
+  };
+  const onArmUp = () => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d) return;
+    if (!d.moved) {
+      toggle(); // a plain click
     } else {
-      audio().play(active);
-      setPlaying(true);
+      // Let go past halfway and the needle drops; otherwise it returns.
+      setMusic((d.angle ?? d.from) > REST / 2);
     }
+    setArmDrag(null);
   };
 
   const step = (dir) => select((active + dir + stack.length) % stack.length);
@@ -134,36 +172,58 @@ const Stack = () => {
             </p>
           </div>
 
-          <div className="wall-record" key={tech.name} aria-hidden="true">
-            <div className="wall-vinyl">
+          <div className="wall-record" key={tech.name}>
+            <div className="wall-vinyl" aria-hidden="true">
               <div className="wall-disc">
                 <span className="wall-label" style={{ background: c.label }} />
               </div>
             </div>
-            <Cover tech={tech} index={active} />
-            <svg className="wall-arm" viewBox="0 0 60 150" fill="none">
+            <div aria-hidden="true">
+              <Cover tech={tech} index={active} />
+            </div>
+            <button
+              type="button"
+              className={`wall-arm ${armDrag !== null ? "is-dragging" : ""}`}
+              style={armDrag !== null ? { transform: `rotate(${armDrag}deg)` } : undefined}
+              aria-label={playing ? "Lift the needle (stop music)" : "Drop the needle (play music)"}
+              aria-pressed={playing}
+              onPointerDown={onArmDown}
+              onPointerMove={onArmMove}
+              onPointerUp={onArmUp}
+              onPointerCancel={() => {
+                drag.current = null;
+                setArmDrag(null);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  toggle();
+                }
+              }}
+            >
+            <svg viewBox="0 0 60 150" fill="none" aria-hidden="true">
               <circle cx="44" cy="14" r="9" fill="#2c294c" stroke="#aaa6c3" strokeWidth="2" />
               <circle cx="44" cy="14" r="3" fill="#aaa6c3" />
               <path d="M44 14 L40 104 L26 132" stroke="#cfc9ef" strokeWidth="3" strokeLinecap="round" />
               <rect x="18" y="128" width="14" height="10" rx="2" transform="rotate(30 25 133)" fill="#cfc9ef" />
             </svg>
+            </button>
           </div>
 
           <div className="player">
             <div className="flex items-center gap-3">
               <span
                 className="player-thumb"
-                style={{ background: c.cover, color: c.ink }}
                 aria-hidden="true"
               >
-                {String(active + 1).padStart(2, "0")}
+                <span className="player-thumb-disc" />
               </span>
               <div className="min-w-0">
                 <p className="text-white text-[15px] font-semibold leading-tight truncate">
-                  {tech.name}
+                  Lo-fi loop
                 </p>
                 <p className="text-secondary text-[13px] leading-tight mt-0.5 whitespace-nowrap">
-                  Lo-fi · {audio().bpm(active)} BPM
+                  {audio().bpm(0)} BPM
                 </p>
               </div>
               <span className={`eq ${playing ? "is-on" : ""}`} aria-hidden="true">
@@ -203,7 +263,7 @@ const Stack = () => {
               </button>
             </div>
             <p className="mt-3 text-center text-[12px] text-secondary">
-              {playing ? "Pick another record to switch tracks." : "Press play for a lo-fi loop."}
+              {playing ? "Lift the arm to stop." : "Drop the arm on the record to play."}
             </p>
           </div>
         </div>

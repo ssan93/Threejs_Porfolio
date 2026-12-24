@@ -19,48 +19,49 @@ const Company = ({ name, website }) =>
     <span>{name}</span>
   );
 
-const ExperienceRow = ({ experience, index }) => (
+// One stop on the line: logo circle on the line, the role beside it.
+const Stop = ({ experience, index, last }) => (
   <motion.li
     variants={fadeIn("up", "tween", index * 0.08, 0.4)}
-    className="grid gap-x-10 gap-y-3 py-8 border-t border-white/10 md:grid-cols-[220px_1fr]"
+    className={`relative grid grid-cols-[56px_1fr] md:grid-cols-[170px_56px_1fr] gap-x-5 md:gap-x-8 ${last ? "" : "pb-12"}`}
   >
-    <p className="text-secondary text-[15px] tabular-nums md:pt-1">
+    {/* The line, from this circle down to the next one. */}
+    {!last && (
+      <span
+        aria-hidden="true"
+        className="absolute left-[27px] md:left-[229px] top-[56px] bottom-0 w-[2px] bg-gradient-to-b from-white/70 to-white/25"
+      />
+    )}
+    {/* Desktop: the date sits across the line, like the original timeline. */}
+    <p className="hidden md:block pt-[18px] text-right text-secondary text-[15px] font-medium tabular-nums">
       {experience.date}
     </p>
+    <div
+      className="relative z-[1] grid place-items-center w-14 h-14 rounded-full border-[3px] border-white shadow-[0_0_0_6px_#050816]"
+      style={{ background: experience.iconBg }}
+    >
+      <img src={experience.icon} alt="" className="w-[58%] h-[58%] object-contain" />
+    </div>
 
-    <div className="flex gap-4">
-      <div
-        className="shrink-0 grid place-items-center w-12 h-12 rounded-xl border border-white/10"
-        style={{ background: experience.iconBg }}
-      >
-        <img
-          src={experience.icon}
-          alt=""
-          className="w-[62%] h-[62%] object-contain"
-        />
-      </div>
-      <div className="min-w-0">
-        <h3 className="text-white text-[20px] font-bold leading-tight">
-          {experience.title}
-        </h3>
-        <p className="mt-1 text-[#b79bff] text-[15px] font-medium">
-          <Company
-            name={experience.company_name}
-            website={experience.company_website}
-          />
-        </p>
-        <ul className="mt-4 space-y-2 max-w-[68ch]">
-          {experience.points.map((point) => (
-            <li
-              key={point}
-              className="relative pl-5 text-white-100/85 text-[15px] leading-[24px]
-                before:absolute before:left-0 before:top-[10px] before:w-1.5 before:h-1.5 before:rounded-full before:bg-[#915EFF]/70"
-            >
-              {point}
-            </li>
-          ))}
-        </ul>
-      </div>
+    <div className="min-w-0 pt-1">
+      <p className="md:hidden text-secondary text-[14px] tabular-nums">{experience.date}</p>
+      <h3 className="mt-1 md:mt-[10px] text-white text-[22px] font-bold leading-tight">
+        {experience.title}
+      </h3>
+      <p className="mt-1 text-[#b79bff] text-[15px] font-semibold">
+        <Company name={experience.company_name} website={experience.company_website} />
+      </p>
+      <ul className="mt-4 space-y-2 max-w-[68ch]">
+        {experience.points.map((point) => (
+          <li
+            key={point}
+            className="relative pl-5 text-white-100/85 text-[15px] leading-[24px]
+              before:absolute before:left-0 before:top-[10px] before:w-1.5 before:h-1.5 before:rounded-full before:bg-[#915EFF]/70"
+          >
+            {point}
+          </li>
+        ))}
+      </ul>
     </div>
   </motion.li>
 );
@@ -71,12 +72,13 @@ const Experience = () => (
       <h2 className={styles.sectionHeadText}>Experience.</h2>
     </motion.div>
 
-    <ol className="mt-10 border-b border-white/10">
+    <ol className="mt-12 max-w-5xl">
       {experiences.map((experience, index) => (
-        <ExperienceRow
+        <Stop
           key={`${experience.company_name}-${experience.date}`}
           experience={experience}
           index={index}
+          last={index === experiences.length - 1}
         />
       ))}
     </ol>

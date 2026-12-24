@@ -714,10 +714,3 @@ html {
   }
 }
 
-/* Experience timeline: keep dates clear of the logo circles. */
-.vertical-timeline-element-date {
-  padding: 0.6em 1.6em !important;
-  color: #aaa6c3;
-  font-weight: 500 !important;
-  opacity: 1 !important;
-}

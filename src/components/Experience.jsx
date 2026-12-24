@@ -23,13 +23,13 @@ const Company = ({ name, website }) =>
 const Stop = ({ experience, index, last }) => (
   <motion.li
     variants={fadeIn("up", "tween", index * 0.08, 0.4)}
-    className={`relative grid grid-cols-[56px_1fr] md:grid-cols-[170px_56px_1fr] gap-x-5 md:gap-x-8 ${last ? "" : "pb-12"}`}
+    className={`relative grid grid-cols-[36px_1fr] md:grid-cols-[170px_56px_1fr] gap-x-3.5 md:gap-x-8 ${last ? "" : "pb-12"}`}
   >
     {/* The line, from this circle down to the next one. */}
     {!last && (
       <span
         aria-hidden="true"
-        className="absolute left-[27px] md:left-[229px] top-[56px] bottom-0 w-[2px] bg-gradient-to-b from-white/70 to-white/25"
+        className="absolute left-[17px] md:left-[229px] top-[36px] md:top-[56px] bottom-0 w-[2px] bg-gradient-to-b from-white/70 to-white/25"
       />
     )}
     {/* Desktop: the date sits across the line, like the original timeline. */}
@@ -37,13 +37,13 @@ const Stop = ({ experience, index, last }) => (
       {experience.date}
     </p>
     <div
-      className="relative z-[1] grid place-items-center w-14 h-14 rounded-full border-[3px] border-white shadow-[0_0_0_6px_#050816]"
+      className="relative z-[1] grid place-items-center w-9 h-9 md:w-14 md:h-14 rounded-full border-2 md:border-[3px] border-white shadow-[0_0_0_4px_#050816] md:shadow-[0_0_0_6px_#050816]"
       style={{ background: experience.iconBg }}
     >
       <img src={experience.icon} alt="" className="w-[58%] h-[58%] object-contain" />
     </div>
 
-    <div className="min-w-0 pt-1">
+    <div className="min-w-0 md:pt-1">
       <p className="md:hidden text-secondary text-[14px] tabular-nums">{experience.date}</p>
       <h3 className="mt-1 md:mt-[10px] text-white text-[22px] font-bold leading-tight">
         {experience.title}

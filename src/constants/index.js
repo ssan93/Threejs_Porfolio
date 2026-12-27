@@ -178,7 +178,7 @@ const projects = [
     tags: ["nodejs", "express", "googlecloud"],
     image: lv,
     project_link:
-      "https://eu.louisvuitton.com/eng-e1/products/tambour-horizon-light-up-connected-watch-nvprod3420006v/QBB187",
+      "https://eu.louisvuitton.com/eng-e1/stories/tambour-horizon-light-up",
   },
 ];
 

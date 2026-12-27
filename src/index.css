@@ -715,34 +715,77 @@ html {
 }
 
 
-/* Links: the underline draws in from the left on hover, and back out. */
+/* Links: a purple highlighter swipes in behind the text on hover. */
 .link-draw {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 0% 1px;
-  background-position: 100% 100%;
+  background-image: linear-gradient(rgba(145, 94, 255, 0.38), rgba(145, 94, 255, 0.38));
+  background-size: 0% 42%;
+  background-position: 0 88%;
   background-repeat: no-repeat;
-  padding-bottom: 2px;
-  transition: background-size 350ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms ease-out;
+  transition: background-size 320ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms ease-out;
 }
 .link-draw:hover,
 .link-draw:focus-visible {
-  background-size: 100% 1px;
-  background-position: 0% 100%;
+  background-size: 100% 42%;
 }
-/* Inline links in text keep a faint underline at rest so they read as links. */
+/* Inline links in text keep a thin purple rule at rest so they read as links. */
 .link-draw--on {
-  background-image: linear-gradient(currentColor, currentColor),
-    linear-gradient(rgba(145, 94, 255, 0.7), rgba(145, 94, 255, 0.7));
-  background-size: 0% 1px, 100% 1px;
-  background-position: 100% 100%, 0 100%;
+  background-image: linear-gradient(rgba(145, 94, 255, 0.38), rgba(145, 94, 255, 0.38)),
+    linear-gradient(rgba(145, 94, 255, 0.8), rgba(145, 94, 255, 0.8));
+  background-size: 0% 42%, 100% 1px;
+  background-position: 0 88%, 0 100%;
 }
 .link-draw--on:hover,
 .link-draw--on:focus-visible {
-  background-size: 100% 1px, 100% 1px;
-  background-position: 0% 100%, 0 100%;
+  background-size: 100% 42%, 100% 1px;
+}
+
+/* Buttons: on hover a fill grows from where the cursor came in. */
+.sweep {
+  display: inline-flex;
+  --sx: 50%;
+  --sy: 50%;
+}
+.sweep > a,
+.sweep > button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.sweep > a::before,
+.sweep > button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: var(--sx);
+  top: var(--sy);
+  width: 260%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  scale: 0;
+  background: rgba(255, 255, 255, 0.16);
+  transition: scale 450ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .sweep:hover > a::before,
+  .sweep:hover > button::before {
+    scale: 1;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .link-draw {
+  .link-draw,
+  .sweep > a::before,
+  .sweep > button::before {
     transition: none;
   }
+}
+
+/* Section edge: pixel blocks that switch on as the section scrolls in. */
+.pixel-band span {
+  position: absolute;
+  width: calc(100% / 24 + 1px);
+  height: calc(100% / 3 + 1px);
+  /* Each block turns on quickly once scroll passes its threshold. */
+  opacity: clamp(0, calc((var(--p) - var(--t)) * 14), 1);
 }

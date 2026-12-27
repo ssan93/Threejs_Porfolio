@@ -4,8 +4,8 @@ import {
   selligent,
   luxolis,
   golfn,
-  wedlivefront,
-  bizkiz,
+  wedlivecard,
+  bizkizcard,
   lv,
   hecmap,
   lacet,
@@ -154,14 +154,14 @@ const projects = [
       "Concept brand for a road bike, told as one scroll-driven film: studio, mountain pass, exploded view. In English and French.",
     tags: ["nextjs", "typescript", "scroll-film"],
     image: lacet,
-    status: "Not live yet",
+    project_link: "https://lacet-xi.vercel.app",
   },
   {
     name: "WedLive",
     description:
       "Web application to provide images for a live slideshow during weddings and other events",
     tags: ["react", "firebase", "mui"],
-    image: wedlivefront,
+    image: wedlivecard,
     project_link: "https://wedlive.steven-san.com",
   },
   {
@@ -169,7 +169,7 @@ const projects = [
     description:
       "Tool to centralize business cases and be able to share them easily with clients",
     tags: ["nextjs", "strapi", "mui"],
-    image: bizkiz,
+    image: bizkizcard,
     status: "Internal tool",
   },
   {

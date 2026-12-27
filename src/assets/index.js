@@ -44,8 +44,10 @@ import wedlive from "./wedlive.png";
 import wedlivefront from "./wedlivefront.png";
 import bizkiz from "./bizkiz.png";
 import lv from "./lv.jpeg";
-import hecmap from "./hecmap.jpg";
-import lacet from "./lacet.jpg";
+import hecmap from "./project-hec.jpg";
+import lacet from "./project-lacet.jpg";
+import wedlivecard from "./project-wedlive.jpg";
+import bizkizcard from "./project-bizkiz.jpg";
 import loader from "./loader.gif";
 import profilepic from "./steven-pic.png";
 
@@ -95,6 +97,8 @@ export {
   lv,
   hecmap,
   lacet,
+  wedlivecard,
+  bizkizcard,
   loader,
   profilepic,
 };

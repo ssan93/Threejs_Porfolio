@@ -414,9 +414,10 @@ html {
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 24px 40px -24px rgba(0, 0, 0, 0.8);
 }
+/* Phones: no player card. The tonearm still starts and stops the music. */
 @media (max-width: 899px) {
   .player {
-    justify-self: start;
+    display: none;
   }
 }
 .player-thumb {

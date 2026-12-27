@@ -1,12 +1,11 @@
 import { styles } from "../styles";
-import { github, linkedin, twitter, profilepic } from "../assets";
+import { github, linkedin, profilepic } from "../assets";
 import { buttonPrimary, buttonSecondary } from "./ui";
 import { DecodeHeadline, Sweep } from "./motion";
 
 const socials = [
   { label: "GitHub", icon: github, href: "https://github.com/ssan93" },
   { label: "LinkedIn", icon: linkedin, href: "https://linkedin.com/in/steven-san7" },
-  { label: "X (Twitter)", icon: twitter, href: "https://x.com/crunchitaip" },
 ];
 
 const Hero = () => {

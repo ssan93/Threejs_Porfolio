@@ -8,7 +8,7 @@ const Footer = () => (
           href="https://www.7webconsulting.com"
           target="_blank"
           rel="noreferrer"
-          className="text-white-100 hover:text-white underline-offset-4 hover:underline"
+          className="link-draw text-white-100 hover:text-white"
         >
           7web Consulting
         </a>

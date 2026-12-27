@@ -11,6 +11,7 @@ import { EarthCanvas } from "./canvas";
 import { SectionWrapper } from "../hoc";
 import { slideIn } from "../utils/motion";
 import { buttonPrimary } from "./ui";
+import { Magnetic } from "./motion";
 
 const field =
   "bg-tertiary py-4 px-5 placeholder:text-secondary/70 text-white rounded-lg border border-white/10 font-medium outline-none transition-[border-color,box-shadow] duration-200 focus:border-[#915EFF] focus:ring-2 focus:ring-[#915EFF]/30 aria-[invalid=true]:border-[#ff8a8a]";
@@ -79,7 +80,7 @@ const Contact = () => {
           Open to a full-time role or a freelance mission. Write here, or email{" "}
           <a
             href="mailto:san.steven97@gmail.com"
-            className="text-white underline decoration-[#915EFF] underline-offset-4 hover:decoration-white"
+            className="link-draw link-draw--on text-white"
           >
             san.steven97@gmail.com
           </a>
@@ -135,6 +136,7 @@ const Contact = () => {
             )}
           </label>
 
+          <Magnetic>
           <button
             disabled={loading}
             type="submit"
@@ -142,6 +144,7 @@ const Contact = () => {
           >
             {loading ? "Sending…" : "Send message"}
           </button>
+          </Magnetic>
         </form>
       </motion.div>
 

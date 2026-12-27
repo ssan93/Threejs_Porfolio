@@ -3,7 +3,7 @@ const Footer = () => (
     <div className="max-w-7xl mx-auto sm:px-16 px-6 py-8 flex flex-col sm:flex-row gap-3 justify-between text-[14px] text-secondary">
       <p>© {new Date().getFullYear()} Steven San · Paris</p>
       <p>
-        Freelance as{" "}
+        Client projects through my studio,{" "}
         <a
           href="https://www.7webconsulting.com"
           target="_blank"

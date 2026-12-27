@@ -77,14 +77,23 @@ const Contact = () => {
       >
         <h2 className={styles.sectionHeadText}>Let's talk.</h2>
         <p className="mt-4 text-secondary text-[16px] leading-[26px]">
-          Open to a full-time role or a freelance mission. Write here, or email{" "}
+          Open to full-time roles. Write here, or email{" "}
           <a
             href="mailto:san.steven97@gmail.com"
             className="link-draw link-draw--on text-white"
           >
             san.steven97@gmail.com
           </a>
-          .
+          . For a site or an app built for your business, see{" "}
+          <a
+            href="https://www.7webconsulting.com"
+            target="_blank"
+            rel="noreferrer"
+            className="link-draw link-draw--on text-white"
+          >
+            7web
+          </a>
+          , my studio.
         </p>
 
         <form

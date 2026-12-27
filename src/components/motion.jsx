@@ -1,103 +1,95 @@
-import { useEffect, useRef } from "react";
-import { motion, useReducedMotion, useSpring } from "framer-motion";
+import { useCallback, useEffect, useRef } from "react";
+import { useReducedMotion } from "framer-motion";
 
-// Only for a real mouse or trackpad, and never with reduced motion.
-const useFinePointer = () => {
+// Replacement characters are picked to match each letter's shape, so a
+// scrambled letter never spills into its neighbours.
+const POOLS = {
+  thin: "il1|!:;.'",
+  lower: "abcdeghknopqsuvxyz",
+  upper: "ABCDEFGHKNOPRSUXYZ0123456789",
+};
+const poolFor = (ch, width, size) => {
+  if (width < size * 0.36) return POOLS.thin;
+  return ch === ch.toUpperCase() && ch !== ch.toLowerCase() ? POOLS.upper : POOLS.lower;
+};
+
+// A headline that decodes from scrambled characters, left to right, on load,
+// and scrambles again when you hover it. Letter widths are locked first so
+// nothing reflows while it scrambles.
+// parts: [{ text, className }]
+export const DecodeHeadline = ({ parts, className = "" }) => {
   const reduce = useReducedMotion();
+  const letters = useRef([]);
+  const running = useRef(0);
+  const label = parts.map((p) => p.text).join("");
+
+  // Lock widths only while scrambling, measured just before, so the finished
+  // headline always lays out naturally (whatever font has loaded by then).
+  const decode = useCallback(
+    (duration = 900) => {
+      if (reduce) return;
+      const els = letters.current.filter(Boolean);
+      if (!els.length) return;
+      cancelAnimationFrame(running.current);
+      els.forEach((el) => {
+        el.style.width = "";
+        el.textContent = el.dataset.ch;
+      });
+      const widths = els.map((el) => el.getBoundingClientRect().width);
+      const size = parseFloat(getComputedStyle(els[0]).fontSize) || 80;
+      const pools = els.map((el, i) => poolFor(el.dataset.ch, widths[i], size));
+      els.forEach((el, i) => (el.style.width = `${widths[i]}px`));
+      const start = performance.now();
+      const step = (now) => {
+        const t = (now - start) / duration;
+        let done = true;
+        els.forEach((el, i) => {
+          // Each letter settles a little after the one before it.
+          const settle = (i / els.length) * 0.7 + 0.3;
+          if (t >= settle) {
+            el.textContent = el.dataset.ch;
+          } else {
+            done = false;
+            const pool = pools[i];
+            el.textContent = pool[(Math.random() * pool.length) | 0];
+          }
+        });
+        if (done) {
+          els.forEach((el) => (el.style.width = ""));
+          running.current = 0;
+        } else {
+          running.current = requestAnimationFrame(step);
+        }
+      };
+      running.current = requestAnimationFrame(step);
+    },
+    [reduce]
+  );
+
+  useEffect(() => {
+    let alive = true;
+    // Wait for the headline's own font before the first decode.
+    const font = document.fonts?.load
+      ? document.fonts.load('900 80px "Poppins"').catch(() => {})
+      : Promise.resolve();
+    font.then(() => alive && decode(1100));
+    return () => {
+      alive = false;
+      cancelAnimationFrame(running.current);
+    };
+  }, [decode]);
+
   const fine =
     typeof window !== "undefined" &&
     window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  return fine && !reduce;
-};
-
-// A button or link that leans a little towards the cursor.
-export const Magnetic = ({ children, strength = 0.28, max = 10 }) => {
-  const active = useFinePointer();
-  const x = useSpring(0, { stiffness: 260, damping: 18, mass: 0.6 });
-  const y = useSpring(0, { stiffness: 260, damping: 18, mass: 0.6 });
-
-  if (!active) return children;
-
-  const onMove = (e) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    const dx = (e.clientX - (r.left + r.width / 2)) * strength;
-    const dy = (e.clientY - (r.top + r.height / 2)) * strength;
-    x.set(Math.max(-max, Math.min(max, dx)));
-    y.set(Math.max(-max, Math.min(max, dy)));
-  };
-  const reset = () => {
-    x.set(0);
-    y.set(0);
-  };
-
-  return (
-    <motion.span
-      className="inline-flex"
-      style={{ x, y }}
-      onPointerMove={onMove}
-      onPointerLeave={reset}
-    >
-      {children}
-    </motion.span>
-  );
-};
-
-// A headline whose letters rise and brighten near the cursor.
-// parts: [{ text, className, glow }] — glow is the colour a letter warms to.
-export const ReactiveHeadline = ({ parts, className = "", radius = 150 }) => {
-  const active = useFinePointer();
-  const letters = useRef([]);
-  const label = parts.map((p) => p.text).join("");
-
-  useEffect(() => {
-    if (!active) return undefined;
-    let mouse = null;
-    let frame = 0;
-    const level = letters.current.map(() => 0);
-
-    const wake = () => {
-      if (!frame) frame = requestAnimationFrame(tick);
-    };
-    const onMove = (e) => {
-      mouse = { x: e.clientX, y: e.clientY };
-      wake();
-    };
-    const onLeave = () => {
-      mouse = null;
-      wake();
-    };
-    const tick = () => {
-      let moving = false;
-      letters.current.forEach((el, i) => {
-        if (!el) return;
-        let target = 0;
-        if (mouse) {
-          const r = el.getBoundingClientRect();
-          const d = Math.hypot(mouse.x - (r.left + r.width / 2), mouse.y - (r.top + r.height / 2));
-          target = Math.max(0, 1 - d / radius);
-        }
-        // Ease towards the target so letters settle smoothly.
-        level[i] += (target - level[i]) * 0.18;
-        if (Math.abs(target - level[i]) > 0.002 || level[i] > 0.002) moving = true;
-        const t = level[i];
-        el.style.transform = `translateY(${(-t * 14).toFixed(2)}px) scale(${(1 + t * 0.16).toFixed(3)})`;
-        el.style.color = t > 0.02 ? `color-mix(in srgb, ${el.dataset.glow} ${Math.round(t * 100)}%, currentColor)` : "";
-      });
-      // Sleep once every letter has settled and the cursor is away.
-      frame = moving ? requestAnimationFrame(tick) : 0;
-    };
-    window.addEventListener("pointermove", onMove, { passive: true });
-    document.addEventListener("pointerleave", onLeave);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("pointermove", onMove);
-      document.removeEventListener("pointerleave", onLeave);
-    };
-  }, [active, radius]);
 
   let n = 0;
   return (
-    <h1 className={className} aria-label={label}>
+    <h1
+      className={className}
+      aria-label={label}
+      onPointerEnter={fine ? () => !running.current && decode(600) : undefined}
+    >
       {parts.map((part, pi) => (
         <span key={pi} className={part.className} aria-hidden="true">
           {part.text.split(/(\s+)/).map((word, wi) =>
@@ -111,8 +103,8 @@ export const ReactiveHeadline = ({ parts, className = "", radius = 150 }) => {
                     <span
                       key={ci}
                       ref={(el) => (letters.current[i] = el)}
-                      data-glow={part.glow}
-                      className="inline-block will-change-transform origin-bottom"
+                      data-ch={ch}
+                      className="inline-block text-center"
                     >
                       {ch}
                     </span>
@@ -124,5 +116,20 @@ export const ReactiveHeadline = ({ parts, className = "", radius = 150 }) => {
         </span>
       ))}
     </h1>
+  );
+};
+
+// Wraps a button or link: on hover, a fill grows from the point where the
+// cursor came in. The fill itself is CSS (.sweep in index.css).
+export const Sweep = ({ children }) => {
+  const set = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--sx", `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty("--sy", `${e.clientY - r.top}px`);
+  };
+  return (
+    <span className="sweep" onPointerEnter={set} onPointerLeave={set}>
+      {children}
+    </span>
   );
 };

@@ -11,7 +11,7 @@ import { EarthCanvas } from "./canvas";
 import { SectionWrapper } from "../hoc";
 import { slideIn } from "../utils/motion";
 import { buttonPrimary } from "./ui";
-import { Magnetic } from "./motion";
+import { Sweep } from "./motion";
 
 const field =
   "bg-tertiary py-4 px-5 placeholder:text-secondary/70 text-white rounded-lg border border-white/10 font-medium outline-none transition-[border-color,box-shadow] duration-200 focus:border-[#915EFF] focus:ring-2 focus:ring-[#915EFF]/30 aria-[invalid=true]:border-[#ff8a8a]";
@@ -136,7 +136,7 @@ const Contact = () => {
             )}
           </label>
 
-          <Magnetic>
+          <Sweep>
           <button
             disabled={loading}
             type="submit"
@@ -144,7 +144,7 @@ const Contact = () => {
           >
             {loading ? "Sending…" : "Send message"}
           </button>
-          </Magnetic>
+          </Sweep>
         </form>
       </motion.div>
 

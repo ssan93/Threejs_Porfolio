@@ -714,3 +714,35 @@ html {
   }
 }
 
+
+/* Links: the underline draws in from the left on hover, and back out. */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 100% 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 350ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms ease-out;
+}
+.link-draw:hover,
+.link-draw:focus-visible {
+  background-size: 100% 1px;
+  background-position: 0% 100%;
+}
+/* Inline links in text keep a faint underline at rest so they read as links. */
+.link-draw--on {
+  background-image: linear-gradient(currentColor, currentColor),
+    linear-gradient(rgba(145, 94, 255, 0.7), rgba(145, 94, 255, 0.7));
+  background-size: 0% 1px, 100% 1px;
+  background-position: 100% 100%, 0 100%;
+}
+.link-draw--on:hover,
+.link-draw--on:focus-visible {
+  background-size: 100% 1px, 100% 1px;
+  background-position: 0% 100%, 0 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .link-draw {
+    transition: none;
+  }
+}

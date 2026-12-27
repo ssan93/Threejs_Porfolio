@@ -66,7 +66,7 @@ const Navbar = () => {
               } hover:text-white text-[16px] font-medium cursor-pointer transition-colors`}
               onClick={() => setActive(nav.title)}
             >
-              <a href={`#${nav.id}`}>{nav.title}</a>
+              <a href={`#${nav.id}`} className="link-draw">{nav.title}</a>
             </li>
           ))}
           <li

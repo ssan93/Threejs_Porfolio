@@ -1,6 +1,7 @@
 import { styles } from "../styles";
 import { github, linkedin, twitter, profilepic } from "../assets";
 import { buttonPrimary, buttonSecondary } from "./ui";
+import { Magnetic, ReactiveHeadline } from "./motion";
 
 const socials = [
   { label: "GitHub", icon: github, href: "https://github.com/ssan93" },
@@ -22,9 +23,13 @@ const Hero = () => {
 
           <div className="min-w-0">
             <div className="pb-8">
-              <h1 className={`${styles.heroHeadText} text-white text-balance`}>
-                I ship <span className="text-[#915EFF]">whole products.</span>
-              </h1>
+              <ReactiveHeadline
+                className={`${styles.heroHeadText} text-white`}
+                parts={[
+                  { text: "I ship ", glow: "#cdb9ff" },
+                  { text: "whole products.", className: "text-[#915EFF]", glow: "#e4daff" },
+                ]}
+              />
               <p className={`${styles.heroSubText} mt-4 mb-4 text-white-100 max-w-[620px] text-balance`}>
                 Steven San, full-stack engineer in Paris. Web, mobile, and the
                 AI inside.
@@ -36,12 +41,16 @@ const Hero = () => {
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <a href="mailto:san.steven97@gmail.com" className={buttonPrimary}>
-                Email me
-              </a>
-              <a href="#projects" className={buttonSecondary}>
-                See projects
-              </a>
+              <Magnetic>
+                <a href="mailto:san.steven97@gmail.com" className={buttonPrimary}>
+                  Email me
+                </a>
+              </Magnetic>
+              <Magnetic>
+                <a href="#projects" className={buttonSecondary}>
+                  See projects
+                </a>
+              </Magnetic>
               <ul className="flex items-center gap-1 -ml-2.5 sm:ml-2">
                 {socials.map(({ label, icon, href }) => (
                   <li key={label}>

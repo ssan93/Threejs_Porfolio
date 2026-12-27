@@ -11,7 +11,7 @@ const Company = ({ name, website }) =>
       href={website}
       target="_blank"
       rel="noreferrer"
-      className="hover:text-white underline-offset-4 hover:underline transition-colors"
+      className="link-draw hover:text-white transition-colors"
     >
       {name}
     </a>

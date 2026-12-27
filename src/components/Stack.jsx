@@ -5,7 +5,7 @@ import { styles } from "../styles";
 import { stack } from "../constants";
 import { SectionWrapper } from "../hoc";
 import { textVariant } from "../utils/motion";
-import { createLofi } from "../utils/lofi";
+import { createLofi, GENRES, trackFor } from "../utils/lofi";
 
 // Colours by area, all from the site palette. Spines alternate between
 // two shades of their area so the shelf reads like a row of real records.
@@ -57,15 +57,23 @@ const Stack = () => {
   const player = useRef(null);
   const tech = stack[active];
   const c = colours(tech);
+  const track = trackFor(active, tech.area);
 
   const audio = () => (player.current ??= createLofi());
 
-  // One loop for the whole shelf: picking a record never changes the music.
-  const select = useCallback((i) => setActive(i), []);
+  // Each record has its own track, styled by its family. While music plays,
+  // picking another record crossfades to that record's track.
+  const select = useCallback(
+    (i) => {
+      setActive(i);
+      if (playing) audio().play(i, stack[i].area);
+    },
+    [playing]
+  );
 
   const setMusic = (on) => {
     if (on === playing) return;
-    if (on) audio().play(0);
+    if (on) audio().play(active, stack[active].area);
     else audio().stop();
     setPlaying(on);
   };
@@ -220,10 +228,10 @@ const Stack = () => {
               </span>
               <div className="min-w-0">
                 <p className="text-white text-[15px] font-semibold leading-tight truncate">
-                  Lo-fi loop
+                  {GENRES[track.genre].label}
                 </p>
                 <p className="text-secondary text-[13px] leading-tight mt-0.5 whitespace-nowrap">
-                  {audio().bpm(0)} BPM
+                  {tech.name} · {track.bpm} BPM
                 </p>
               </div>
               <span className={`eq ${playing ? "is-on" : ""}`} aria-hidden="true">
@@ -263,7 +271,7 @@ const Stack = () => {
               </button>
             </div>
             <p className="mt-3 text-center text-[12px] text-secondary">
-              {playing ? "Lift the arm to stop." : "Drop the arm on the record to play."}
+              {playing ? "Pick another record to change the track." : "Drop the arm on the record to play."}
             </p>
           </div>
         </div>

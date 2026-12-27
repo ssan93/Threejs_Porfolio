@@ -69,7 +69,7 @@ const StarWrapper = (Component, idName) =>
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.15 }}
-          className={`${styles.padding} pt-24 sm:pt-28 max-w-7xl mx-auto relative z-0`}
+          className={`${styles.padding} pt-24 sm:pt-28 pb-28 sm:pb-36 max-w-7xl mx-auto relative z-0`}
         >
           <span className="hash-span" id={idName}>
             &nbsp;

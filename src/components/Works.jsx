@@ -52,13 +52,14 @@ const Reveal = ({ src, alt, hoverZoom }) => {
   );
 };
 
-// One card in the stack. It sticks near the top, and shrinks a little as the
-// cards after it slide over.
+// One card in the stack. It sticks near the top, and dims a little as the
+// cards after it slide over. Only opacity changes while scrolling (no
+// scaling), so the browser never has to redraw the card: smooth, no shake.
 const ProjectCard = ({ project, index, total, progress }) => {
   const { name, description, tags, image, project_link, status } = project;
   const reduce = useReducedMotion();
-  const end = 1 - (total - 1 - index) * 0.045;
-  const scale = useTransform(progress, [index / total, 1], [1, end]);
+  const last = index === total - 1;
+  const dim = useTransform(progress, [(index + 1) / total, 1], [0, 0.55]);
 
   const Root = project_link ? "a" : "div";
   const linkProps = project_link
@@ -70,7 +71,14 @@ const ProjectCard = ({ project, index, total, progress }) => {
       className="list-none sticky"
       style={{ top: `calc(96px + ${index * 14}px)` }}
     >
-      <motion.div style={reduce ? undefined : { scale }} className="origin-top">
+      <div className="relative">
+        {!last && !reduce && (
+          <motion.span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-10 rounded-3xl bg-[#050816] will-change-[opacity]"
+            style={{ opacity: dim }}
+          />
+        )}
         <Root
           {...linkProps}
           className={`group grid gap-6 md:grid-cols-[1.25fr_1fr] md:items-center bg-tertiary rounded-3xl p-4 md:p-6 border border-white/10
@@ -110,7 +118,7 @@ const ProjectCard = ({ project, index, total, progress }) => {
             </ul>
           </div>
         </Root>
-      </motion.div>
+      </div>
     </li>
   );
 };

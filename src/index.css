@@ -1002,3 +1002,25 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .ai-stage, .ai-stage::after, .ai-node { transition: none; }
 }
+
+/* Project stack: equal card heights from CSS only (no measuring while you
+   scroll), and each card on its own layer so it moves as one solid piece. */
+.project-slot {
+  will-change: transform;
+  transform: translateZ(0);
+}
+.project-card,
+.project-card > a,
+.project-card > div {
+  min-height: 530px;
+}
+@media (min-width: 640px) {
+  .project-card,
+  .project-card > a,
+  .project-card > div { min-height: 520px; }
+}
+@media (min-width: 768px) {
+  .project-card,
+  .project-card > a,
+  .project-card > div { min-height: 0; }
+}

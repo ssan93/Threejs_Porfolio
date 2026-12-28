@@ -1,9 +1,7 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import {
   motion,
   useReducedMotion,
-  useScroll,
-  useTransform,
 } from "framer-motion";
 
 import { styles } from "../styles";
@@ -52,14 +50,11 @@ const Reveal = ({ src, alt, hoverZoom }) => {
   );
 };
 
-// One card in the stack. It sticks near the top, and dims a little as the
-// cards after it slide over. Only opacity changes while scrolling (no
-// scaling), so the browser never has to redraw the card: smooth, no shake.
-const ProjectCard = ({ project, index, total, progress }) => {
+// One card in the stack. It sticks near the top; the cards after it slide
+// over and leave a 14px strip of it showing. Pure CSS while scrolling:
+// no script touches the cards, so nothing can make a pinned card jump.
+const ProjectCard = ({ project, index, total }) => {
   const { name, description, tags, image, project_link, status } = project;
-  const reduce = useReducedMotion();
-  const last = index === total - 1;
-  const dim = useTransform(progress, [(index + 1) / total, 1], [0, 0.55]);
 
   const Root = project_link ? "a" : "div";
   const linkProps = project_link
@@ -68,20 +63,14 @@ const ProjectCard = ({ project, index, total, progress }) => {
 
   return (
     // Every card sticks at the same top, so the browser releases them all at
-    // the same moment and the stack leaves as one piece. The stepped look is
-    // a transform, which sticky positioning ignores.
-    <li className="list-none sticky top-24">
-      <div className="relative" style={{ minHeight: "var(--card-h)" }}>
-        {!last && !reduce && (
-          <motion.span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-10 rounded-3xl bg-[#050816] will-change-[opacity]"
-            style={{ opacity: dim }}
-          />
-        )}
+    // the same moment and the stack leaves as one piece. The stepped strips
+    // are a transform, which sticky positioning ignores. Nothing here changes
+    // size while scrolling, so pinned cards can never jump.
+    <li className="project-slot list-none sticky top-24">
+      <div className="project-card relative" style={{ transform: `translateY(${index * 14}px)` }}>
         <Root
           {...linkProps}
-          className={`group h-full min-h-[inherit] grid gap-6 md:grid-cols-[1.25fr_1fr] md:items-center bg-tertiary rounded-3xl p-4 md:p-6 border border-white/10
+          className={`group h-full grid gap-6 md:grid-cols-[1.25fr_1fr] md:items-center bg-tertiary rounded-3xl p-4 md:p-6 border border-white/10
             shadow-[0_-24px_50px_-30px_rgba(0,0,0,0.9)] transition-colors duration-300
             ${project_link ? "hover:border-[#915EFF]/50" : ""}`}
         >
@@ -126,40 +115,6 @@ const ProjectCard = ({ project, index, total, progress }) => {
 const Works = () => {
   const stackRef = useRef(null);
 
-  // All cards take the tallest card's height, so they line up evenly in the
-  // stack on every screen size.
-  useEffect(() => {
-    const ul = stackRef.current;
-    if (!ul) return undefined;
-    const fit = () => {
-      ul.style.removeProperty("--card-h");
-      const tallest = Math.max(
-        ...[...ul.querySelectorAll(":scope > li > div")].map((d) => d.offsetHeight)
-      );
-      ul.style.setProperty("--card-h", `${tallest}px`);
-    };
-    fit();
-    // Recompute only when the width changes (setting the height changes the
-    // list's height, which must not retrigger this).
-    let width = ul.offsetWidth;
-    const ro = new ResizeObserver(() => {
-      if (ul.offsetWidth === width) return;
-      width = ul.offsetWidth;
-      fit();
-    });
-    ro.observe(ul);
-    // Images can change card heights once they load.
-    ul.querySelectorAll("img").forEach((img) => !img.complete && img.addEventListener("load", fit, { once: true }));
-    window.addEventListener("resize", fit);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", fit);
-    };
-  }, []);
-  const { scrollYProgress } = useScroll({
-    target: stackRef,
-    offset: ["start start", "end end"],
-  });
 
   return (
     <>
@@ -177,7 +132,6 @@ const Works = () => {
             project={project}
             index={index}
             total={projects.length}
-            progress={scrollYProgress}
           />
         ))}
       </ul>

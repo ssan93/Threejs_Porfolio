@@ -71,10 +71,7 @@ const ProjectCard = ({ project, index, total, progress }) => {
     // the same moment and the stack leaves as one piece. The stepped look is
     // a transform, which sticky positioning ignores.
     <li className="list-none sticky top-24">
-      <div
-        className="relative"
-        style={{ transform: `translateY(${index * 14}px)`, minHeight: "var(--card-h)" }}
-      >
+      <div className="relative" style={{ minHeight: "var(--card-h)" }}>
         {!last && !reduce && (
           <motion.span
             aria-hidden="true"
@@ -173,7 +170,7 @@ const Works = () => {
         </p>
       </motion.div>
 
-      <ul ref={stackRef} className="mt-12 flex flex-col gap-8 md:gap-16 pb-[30vh]">
+      <ul ref={stackRef} className="mt-12 flex flex-col gap-8 md:gap-16 pb-48">
         {projects.map((project, index) => (
           <ProjectCard
             key={project.name}

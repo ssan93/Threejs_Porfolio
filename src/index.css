@@ -834,42 +834,82 @@ html {
   height: 100%;
   object-fit: cover;
 }
-.golfn-screen {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  scale: 1.04;
-  transition: opacity 500ms ease-out, scale 700ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-.golfn-screen.is-on {
-  opacity: 1;
-  scale: 1;
-}
-.golfn-card {
+/* Feature cards: a row you swipe on phones, a pinned sideways track on desktop. */
+.golfn-track {
   list-style: none;
-  padding: 24px;
-  border-radius: 20px;
-  background: rgba(10, 24, 16, 0.75);
-  border: 1px solid rgba(108, 192, 112, 0.14);
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin-inline: -24px;
+  padding: 4px 24px 8px;
+  scroll-padding-inline: 24px;
 }
+.golfn-track::-webkit-scrollbar { display: none; }
+.golfn-card {
+  flex: none;
+  width: 82%;
+  scroll-snap-align: start;
+  list-style: none;
+  padding: 22px;
+  border-radius: 24px;
+  background: rgba(10, 24, 16, 0.78);
+  border: 1px solid rgba(108, 192, 112, 0.16);
+}
+.golfn-card-phone {
+  width: 58%;
+  max-width: 200px;
+  margin: 0 auto 20px;
+}
+.golfn-progress { display: none; }
 @media (min-width: 768px) {
+  [style*="--pin-h"] { height: var(--pin-h); }
+  /* Full screen width, so cards slide in from the edge instead of being cut. */
+  .golfn-pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .golfn-track {
+    overflow: visible;
+    margin: 0;
+    /* First card lines up with the page content (max-w-7xl, 64px gutter). */
+    --edge: max(64px, calc((100vw - 80rem) / 2 + 64px));
+    padding: 0 0 0 var(--edge);
+    gap: 24px;
+    will-change: transform;
+  }
+  .golfn-track::after { content: ""; flex: none; width: calc(var(--edge) - 24px); }
   .golfn-card {
-    padding: 0;
-    background: none;
-    border: 0;
-    opacity: 0.35;
-    transition: opacity 400ms ease-out;
+    width: min(560px, 46vw);
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    gap: 28px;
+    align-items: center;
+    padding: 28px;
   }
-  .golfn-card.is-active {
-    opacity: 1;
+  .golfn-card-phone { width: 100%; margin: 0; }
+  .golfn-progress {
+    display: block;
+    margin-top: 36px;
+    height: 3px;
+    width: min(420px, 40%);
+    margin-left: max(64px, calc((100vw - 80rem) / 2 + 64px));
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
   }
+  .golfn-progress span { display: block; height: 100%; border-radius: 3px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .golfn-glow,
-  .golfn-screen,
-  .golfn-card {
-    transition: none;
-  }
+  .golfn-glow { transition: none; }
 }
 
 /* ── AI dev team: a line of stages that light up as the job moves down ── */

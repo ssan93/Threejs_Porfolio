@@ -26,10 +26,10 @@ const App = () => {
         </div>
         <WhatIDo />
         <Golfn />
-        <AiTeam />
         {/* <About /> */}
         <Works />
         <Experience />
+        <AiTeam />
         {/* <Feedbacks /> */}
         <Stack />
         <div className="relative z-0">

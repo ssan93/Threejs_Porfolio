@@ -46,13 +46,13 @@ const stages = [
   },
 ];
 
-const shipped = [
-  "Sponsored Daily Grind campaigns",
-  "9-hole scores posted to USGA",
-  "Round handicap preview for GHIN testers",
-  "Deep link to a campaign on the map",
-  "GHIN course matching in the sync worker",
-];
+const handles = [
+  "A morning recap of my tickets and new errors",
+  "A ticket taken from plan to tested code",
+  "Up to three rounds of fixes, on its own",
+  "A finished branch, waiting for my review",
+]
+
 
 const AiTeam = () => {
   const reduce = useReducedMotion();
@@ -69,9 +69,8 @@ const AiTeam = () => {
       <motion.div variants={textVariant()}>
         <h2 className={styles.sectionHeadText}>My AI dev team.</h2>
         <p className={styles.sectionIntro}>
-          A team of Claude agents I built to work on GolfN tickets with me. They
-          plan, code and test; I decide. Six tickets have gone through it: five
-          delivered with their tests passing.
+          A team of Claude agents I built to work on tickets with me. They plan,
+          code and test; I decide.
         </p>
       </motion.div>
 
@@ -99,19 +98,18 @@ const AiTeam = () => {
         </ol>
 
         <aside className="lg:sticky lg:top-28 self-start rounded-2xl border border-white/10 bg-tertiary p-6">
-          <p className="text-white text-[17px] font-bold">Delivered through it</p>
+          <p className="text-white text-[17px] font-bold">What it handles</p>
           <ul className="mt-4 space-y-2.5">
-            {shipped.map((s) => (
+            {handles.map((s) => (
               <li key={s} className="flex gap-2.5 text-[15px] leading-[22px] text-white-100/90">
                 <svg viewBox="0 0 16 16" className="mt-1 w-3.5 h-3.5 shrink-0 text-[#6cc070]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7" /></svg>
                 {s}
               </li>
             ))}
           </ul>
-          <dl className="mt-6 grid grid-cols-3 gap-2 border-t border-white/10 pt-5 text-center">
-            <div><dt className="sr-only">Tickets delivered</dt><dd className="text-white text-[26px] font-black leading-none">5/6</dd><p className="mt-1 text-[12px] text-secondary">tickets delivered</p></div>
+          <dl className="mt-6 grid grid-cols-2 gap-2 border-t border-white/10 pt-5 text-center">
             <div><dt className="sr-only">Fix rounds at most</dt><dd className="text-white text-[26px] font-black leading-none">3</dd><p className="mt-1 text-[12px] text-secondary">fix rounds max</p></div>
-            <div><dt className="sr-only">Tests on its tooling</dt><dd className="text-white text-[26px] font-black leading-none">57</dd><p className="mt-1 text-[12px] text-secondary">tests on its tools</p></div>
+            <div><dt className="sr-only">Pushes without my review</dt><dd className="text-white text-[26px] font-black leading-none">0</dd><p className="mt-1 text-[12px] text-secondary">pushes without me</p></div>
           </dl>
           <p className="mt-5 text-[13px] leading-[20px] text-secondary">
             Claude Code, subagents, MCP (Jira, Sentry), Discord, git worktrees, Node.js.

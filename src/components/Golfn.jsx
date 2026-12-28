@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
 import { SectionWrapper } from "../hoc";
 import { textVariant } from "../utils/motion";
@@ -99,22 +99,31 @@ const Phone = ({ children }) => (
 const Golfn = () => {
   const glowRef = useRef(null);
   const inSection = useInView(glowRef, { amount: 0.15 });
-  const [active, setActive] = useState(0);
-  const cards = useRef([]);
+  const reduce = useReducedMotion();
 
-  // The phone shows the screen of the card in the middle of the viewport.
+  // Desktop: the track pins and vertical scroll slides it sideways. The
+  // wrapper is exactly as tall as the sideways distance plus one screen.
+  const pinRef = useRef(null);
+  const trackRef = useRef(null);
+  const [dims, setDims] = useState({ distance: 0, screen: 800 });
   useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(Number(e.target.dataset.i));
-        });
-      },
-      { rootMargin: "-45% 0px -45% 0px" }
-    );
-    cards.current.forEach((c) => c && io.observe(c));
-    return () => io.disconnect();
+    const measure = () => {
+      const track = trackRef.current;
+      if (!track) return;
+      // Phones swipe the row themselves: no pinning, no sideways scroll.
+      const desktop = window.matchMedia("(min-width: 768px)").matches;
+      const distance = desktop ? Math.max(0, track.scrollWidth - track.clientWidth) : 0;
+      setDims({ distance, screen: window.innerHeight });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    const imgs = trackRef.current?.querySelectorAll("img") ?? [];
+    imgs.forEach((img) => !img.complete && img.addEventListener("load", measure, { once: true }));
+    return () => window.removeEventListener("resize", measure);
   }, []);
+  const { scrollYProgress } = useScroll({ target: pinRef, offset: ["start start", "end end"] });
+  const x = useTransform(scrollYProgress, (p) => -p * dims.distance);
+  const bar = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
     <div ref={glowRef} className="relative">
@@ -162,53 +171,48 @@ const Golfn = () => {
         ))}
       </dl>
 
-      <div className="relative mt-16 md:mt-24 grid gap-10 md:grid-cols-[1fr_minmax(260px,340px)] md:gap-16">
-        <ol className="flex flex-col gap-6 md:gap-[38vh] md:py-[18vh]">
-          {features.map((f, i) => (
-            <li
-              key={f.title}
-              ref={(el) => (cards.current[i] = el)}
-              data-i={i}
-              className={`golfn-card ${active === i ? "is-active" : ""}`}
-            >
-              <div className="md:hidden mb-5 mx-auto w-[60%] max-w-[220px]">
-                <Phone>
-                  <img src={f.screen} alt="" loading="lazy" />
-                </Phone>
-              </div>
-              <ul className="flex flex-wrap gap-1.5">
-                {f.tags.map((t) => (
-                  <li key={t} className="text-[12px] font-semibold rounded-full px-2.5 py-1" style={{ color: GREEN, background: "rgba(108,192,112,0.12)" }}>
-                    {t}
-                  </li>
-                ))}
-              </ul>
-              <h3 className="mt-3 text-white font-bold text-[24px] sm:text-[28px] leading-tight">
-                {f.title}
-              </h3>
-              <p className="mt-3 text-[16px] leading-[26px]" style={{ color: "#c3d6c7" }}>
-                {f.text}
-              </p>
-            </li>
-          ))}
-        </ol>
-
-        {/* Desktop: one phone that stays put and changes screen with the cards. */}
-        <div className="hidden md:block">
-          <div className="sticky top-[14vh]">
-            <Phone>
-              {features.map((f, i) => (
-                <img
-                  key={f.title}
-                  src={f.screen}
-                  alt={i === active ? `GolfN app: ${f.title}` : ""}
-                  className={`golfn-screen ${i === active ? "is-on" : ""}`}
-                />
-              ))}
-            </Phone>
-            <p className="mt-4 text-center text-[13px]" style={{ color: "#8fae96" }}>
-              {String(active + 1).padStart(2, "0")} / {String(features.length).padStart(2, "0")}
-            </p>
+      {/* Phones: a row you swipe. Desktop: a pinned track you scroll sideways. */}
+      <div
+        ref={pinRef}
+        className="relative mt-14 md:mt-20"
+        style={{ "--pin-h": `${dims.distance + dims.screen}px` }}
+      >
+        <div className="golfn-pin">
+          <motion.ol
+            ref={trackRef}
+            className="golfn-track"
+            style={reduce ? undefined : { x }}
+          >
+            {features.map((f, i) => (
+              <li key={f.title} className="golfn-card">
+                <div className="golfn-card-phone">
+                  <Phone>
+                    <img src={f.screen} alt={`GolfN app: ${f.title}`} loading="lazy" />
+                  </Phone>
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[13px] tabular-nums" style={{ color: "#8fae96" }}>
+                    {String(i + 1).padStart(2, "0")} / {String(features.length).padStart(2, "0")}
+                  </p>
+                  <ul className="mt-2 flex flex-wrap gap-1.5">
+                    {f.tags.map((t) => (
+                      <li key={t} className="text-[12px] font-semibold rounded-full px-2.5 py-1" style={{ color: GREEN, background: "rgba(108,192,112,0.12)" }}>
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                  <h3 className="mt-3 text-white font-bold text-[22px] sm:text-[26px] leading-tight">
+                    {f.title}
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-[24px]" style={{ color: "#c3d6c7" }}>
+                    {f.text}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </motion.ol>
+          <div className="golfn-progress" aria-hidden="true">
+            <motion.span style={{ width: bar, background: GREEN }} />
           </div>
         </div>
       </div>

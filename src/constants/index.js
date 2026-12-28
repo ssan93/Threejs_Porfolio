@@ -17,6 +17,10 @@ export const navLinks = [
     title: "What I do",
   },
   {
+    id: "golfn",
+    title: "GolfN",
+  },
+  {
     id: "projects",
     title: "Projects",
   },

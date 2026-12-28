@@ -6,6 +6,7 @@ import {
   Hero,
   Navbar,
   WhatIDo,
+  Golfn,
   Footer,
   Stack,
   Works,
@@ -23,6 +24,7 @@ const App = () => {
           <Hero />
         </div>
         <WhatIDo />
+        <Golfn />
         {/* <About /> */}
         <Works />
         <Experience />

@@ -8,6 +8,7 @@ import Hero from "./Hero";
 import Navbar from "./Navbar";
 import About from "./About";
 import WhatIDo from "./WhatIDo";
+import Golfn from "./Golfn";
 import Footer from "./Footer";
 import Stack from "./Stack";
 import Experience from "./Experience";
@@ -22,6 +23,7 @@ export {
   Navbar,
   About,
   WhatIDo,
+  Golfn,
   Footer,
   Stack,
   Experience,

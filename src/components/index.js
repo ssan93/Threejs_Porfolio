@@ -9,6 +9,7 @@ import Navbar from "./Navbar";
 import About from "./About";
 import WhatIDo from "./WhatIDo";
 import Golfn from "./Golfn";
+import AiTeam from "./AiTeam";
 import Footer from "./Footer";
 import Stack from "./Stack";
 import Experience from "./Experience";
@@ -24,6 +25,7 @@ export {
   About,
   WhatIDo,
   Golfn,
+  AiTeam,
   Footer,
   Stack,
   Experience,

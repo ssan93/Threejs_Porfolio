@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 
 import { SectionWrapper } from "../hoc";
 import { textVariant } from "../utils/motion";
@@ -27,38 +27,44 @@ const features = [
   {
     title: "Sponsored Daily Grind campaigns",
     tags: ["Front-end", "Back-end"],
-    text: "Brands sponsor partner spots on the Daily Grind map. Golfers check in, snap a receipt and earn points: receipt checks, a 21+ gate, payouts and limits set per campaign.",
+    text: "Partner spots on the map: golfers check in, snap a receipt and earn points.",
     screen: s5,
+    pos: "50% 62%",
   },
   {
     title: "Posting scores to USGA",
     tags: ["Front-end", "Back-end"],
-    text: "Golfers post scores to their official handicap, even for rounds not played in GolfN, on any GHIN course. Handicaps follow the USGA's own review, down to the nine-hole ratings.",
+    text: "Scores posted to the golfer's official handicap, on any GHIN course.",
     screen: s4,
+    pos: "50% 60%",
   },
   {
     title: "Referrals and memberships",
     tags: ["Back-end"],
-    text: "The referrer is paid on the friend's first real charge, free month included, under a lock so a purchase fired twice can never pay twice. Regional bonus offers on top.",
+    text: "Referrers paid on the friend's first real charge, never twice.",
     screen: s6,
+    pos: "50% 58%",
   },
   {
     title: "Onboarding and the bag",
     tags: ["Front-end", "Design"],
-    text: "New onboarding slides, and a checklist that shows exactly what is missing from a profile and a golf bag, with points for finishing it.",
+    text: "A checklist that shows what's missing from a profile and a golf bag.",
     screen: s1,
+    pos: "50% 68%",
   },
   {
     title: "Product analytics",
     tags: ["Front-end", "Back-end"],
-    text: "Events across the app and the API, so the team can see which features golfers use and where they drop off.",
+    text: "Events across the app and the API, to see which features golfers use.",
     screen: s2,
+    pos: "50% 66%",
   },
   {
     title: "Korean and Chinese",
     tags: ["Front-end"],
-    text: "The app, its offers and its emails translated, with the copy kept in one place so new features ship in every language.",
+    text: "The app, its offers and its emails in Korean and Chinese.",
     screen: s0,
+    pos: "50% 96%",
   },
 ];
 
@@ -90,40 +96,9 @@ const Count = ({ value, suffix, decimals = 0 }) => {
   );
 };
 
-const Phone = ({ children }) => (
-  <div className="golfn-phone">
-    <div className="golfn-phone-screen">{children}</div>
-  </div>
-);
-
 const Golfn = () => {
   const glowRef = useRef(null);
   const inSection = useInView(glowRef, { amount: 0.15 });
-  const reduce = useReducedMotion();
-
-  // Desktop: the track pins and vertical scroll slides it sideways. The
-  // wrapper is exactly as tall as the sideways distance plus one screen.
-  const pinRef = useRef(null);
-  const trackRef = useRef(null);
-  const [dims, setDims] = useState({ distance: 0, screen: 800 });
-  useEffect(() => {
-    const measure = () => {
-      const track = trackRef.current;
-      if (!track) return;
-      // Phones swipe the row themselves: no pinning, no sideways scroll.
-      const desktop = window.matchMedia("(min-width: 768px)").matches;
-      const distance = desktop ? Math.max(0, track.scrollWidth - track.clientWidth) : 0;
-      setDims({ distance, screen: window.innerHeight });
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    const imgs = trackRef.current?.querySelectorAll("img") ?? [];
-    imgs.forEach((img) => !img.complete && img.addEventListener("load", measure, { once: true }));
-    return () => window.removeEventListener("resize", measure);
-  }, []);
-  const { scrollYProgress } = useScroll({ target: pinRef, offset: ["start start", "end end"] });
-  const x = useTransform(scrollYProgress, (p) => -p * dims.distance);
-  const bar = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
     <div ref={glowRef} className="relative">
@@ -171,51 +146,27 @@ const Golfn = () => {
         ))}
       </dl>
 
-      {/* Phones: a row you swipe. Desktop: a pinned track you scroll sideways. */}
-      <div
-        ref={pinRef}
-        className="relative mt-14 md:mt-20"
-        style={{ "--pin-h": `${dims.distance + dims.screen}px` }}
-      >
-        <div className="golfn-pin">
-          <motion.ol
-            ref={trackRef}
-            className="golfn-track"
-            style={reduce ? undefined : { x }}
-          >
-            {features.map((f, i) => (
-              <li key={f.title} className="golfn-card">
-                <div className="golfn-card-phone">
-                  <Phone>
-                    <img src={f.screen} alt={`GolfN app: ${f.title}`} loading="lazy" />
-                  </Phone>
-                </div>
-                <div className="min-w-0">
-                  <p className="text-[13px] tabular-nums" style={{ color: "#8fae96" }}>
-                    {String(i + 1).padStart(2, "0")} / {String(features.length).padStart(2, "0")}
-                  </p>
-                  <ul className="mt-2 flex flex-wrap gap-1.5">
-                    {f.tags.map((t) => (
-                      <li key={t} className="text-[12px] font-semibold rounded-full px-2.5 py-1" style={{ color: GREEN, background: "rgba(108,192,112,0.12)" }}>
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                  <h3 className="mt-3 text-white font-bold text-[22px] sm:text-[26px] leading-tight">
-                    {f.title}
-                  </h3>
-                  <p className="mt-3 text-[15px] leading-[24px]" style={{ color: "#c3d6c7" }}>
-                    {f.text}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </motion.ol>
-          <div className="golfn-progress" aria-hidden="true">
-            <motion.span style={{ width: bar, background: GREEN }} />
-          </div>
-        </div>
-      </div>
+      {/* Six tiles, one screen: the App Store art as the picture, one line each. */}
+      <ul className="golfn-grid relative mt-12 md:mt-16">
+        {features.map((f) => (
+          <li key={f.title} className="golfn-tile">
+            <div className="golfn-tile-img">
+              <img src={f.screen} alt="" loading="lazy" style={{ objectPosition: f.pos }} />
+            </div>
+            <div className="golfn-tile-text">
+              <ul className="flex flex-wrap gap-1.5">
+                {f.tags.map((t) => (
+                  <li key={t} className="text-[11px] font-semibold rounded-full px-2 py-0.5" style={{ color: GREEN, background: "rgba(108,192,112,0.12)" }}>
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <h3 className="mt-2.5 text-white font-bold text-[18px] sm:text-[19px] leading-tight">{f.title}</h3>
+              <p className="mt-1.5 text-[14px] leading-[21px]" style={{ color: "#b9cfbe" }}>{f.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 };

@@ -9,7 +9,6 @@ import Navbar from "./Navbar";
 import About from "./About";
 import WhatIDo from "./WhatIDo";
 import Golfn from "./Golfn";
-import TypoZoom from "./TypoZoom";
 import AiTeam from "./AiTeam";
 import Footer from "./Footer";
 import Stack from "./Stack";
@@ -26,7 +25,6 @@ export {
   About,
   WhatIDo,
   Golfn,
-  TypoZoom,
   AiTeam,
   Footer,
   Stack,

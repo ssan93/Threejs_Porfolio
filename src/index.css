@@ -994,22 +994,3 @@ html {
   .project-card > div { min-height: 0; }
 }
 
-/* ── Typography zoom between the hero and "What I do" ──────────────── */
-.typo-zoom { position: relative; height: 230vh; background: #050816; }
-.typo-zoom-stage {
-  position: sticky; top: 0; height: 100vh; overflow: hidden;
-  display: grid; place-items: center;
-}
-.typo-zoom-word {
-  position: relative;
-  margin: 0;
-  font-weight: 900;
-  font-size: clamp(64px, 17vw, 260px);
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: #ffffff;
-  white-space: nowrap;
-}
-.typo-zoom-o { color: #915eff; display: inline-block; }
-/* Hands off to the next section's background (raised navy). */
-.typo-zoom-fill { position: absolute; inset: 0; background: #0d0b24; pointer-events: none; }

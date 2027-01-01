@@ -166,7 +166,7 @@ const projects = [
       "Web application to provide images for a live slideshow during weddings and other events",
     tags: ["react", "firebase", "mui"],
     image: wedlivecard,
-    project_link: "https://wedlive.steven-san.com",
+    project_link: "https://wedlive.7webconsulting.com",
   },
   {
     name: "Business Cases",
